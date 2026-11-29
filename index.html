@@ -538,6 +538,10 @@ html,body{background:#0b1925!important} .wilderness{display:block!important;posi
 
 /* Mobile-first 4.1 */
 .app{max-width:600px!important;width:100%;margin:auto;overflow:clip;background:#10191e!important}header.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px!important}header.top p{margin:0!important;font-size:9px!important;white-space:nowrap}.brand-hold{width:38px!important;height:38px!important;border-radius:10px!important}header.top .wordmark h1{font-size:23px!important}main{padding:12px 14px calc(100px + env(safe-area-inset-bottom))!important}.exp-hero{min-height:280px;padding:18px;border-radius:18px}.exp-title{font-size:clamp(48px,13vw,76px)}.exp-kicker{left:18px;right:18px;top:16px}.exp-heading{margin:22px 0 10px}.exp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.exp-tile{min-height:104px;padding:12px;border-radius:14px}.exp-tile strong{font-size:20px}.exp-tile small{font-size:9px}.exp-coordinate{display:none}.exp-primary,.btn,.guide-btn,.coach-pills button{min-height:44px}input:not([type=checkbox]),select,textarea{font-size:16px!important;max-width:100%}nav.tabs{width:min(600px,100%)!important;bottom:0!important;border-radius:0!important;border:0!important;border-top:1px solid #34454d!important;background:#10191ef7!important;padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important}nav.tabs .row{max-width:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}nav.tabs button{min-height:54px;font-size:11px;gap:4px}nav.tabs button svg{width:23px;height:23px}nav.tabs button.active{color:#ffb05b!important;background:#513a28!important}nav.tabs button.active svg{stroke:#ffb05b!important}.coach-intro{padding:14px}.coach-messages{max-height:45dvh;min-height:140px}.coach-bubble{font-size:15px;max-width:95%}.coach-compose textarea{min-height:64px}.coach-actions{flex-wrap:nowrap}.coach-actions button{min-width:0}.coach-pills button{font-size:13px}.card{padding:16px!important}.goal-hero .countdown{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}.goal-hero .countdown>div{display:block!important}.goal-hero .countdown .n{font-size:24px}.goal-hero .countdown .l{font-size:10px}.mobile-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.mobile-links button{min-height:48px}.timer-bar{max-width:100%}.wall-scroll{max-height:55dvh}.backup-card{margin-bottom:16px}body.keyboard-open nav.tabs{display:none}body.keyboard-open main{padding-bottom:24px!important}
+
+/* 4.2: viewport anchored tutorial sheet; override legacy centering transform */
+.diagram-panel.active{position:fixed!important;inset:auto 0 0 0!important;transform:none!important;margin:0 auto!important;width:100%!important;max-width:600px!important;box-sizing:border-box!important;height:auto!important;max-height:85vh!important;max-height:85dvh!important;overflow-y:auto!important;overscroll-behavior:contain;z-index:10000!important;padding:16px 20px calc(24px + env(safe-area-inset-bottom))!important;border-radius:24px 24px 0 0!important;box-shadow:0 0 0 100vmax #000b!important;text-align:left!important;background:#14232d!important;overflow-wrap:anywhere}
+#closeGuide{position:sticky;top:0;z-index:1;display:block;margin:0 0 12px auto!important;width:auto;min-height:44px;background:#22333b!important}#diagramSvgWrap .btn{display:block;width:100%;box-sizing:border-box;text-align:center;white-space:normal}#diagramPanel .cue{max-width:none;text-align:left}body.guide-open{overflow:hidden!important}body.guide-open .app{pointer-events:none}
 </style>
 </head>
 <body>
@@ -546,7 +550,7 @@ html,body{background:#0b1925!important} .wilderness{display:block!important;posi
 
   <header class="top topo">
     <div class="wordmark"><img class="brand-hold" src="icon-180.png?v=41" alt=""><h1>ClimbOS<span class="dot">.</span></h1></div>
-    <p>EXPEDITION / 4.1</p>
+    <p>EXPEDITION / 4.2</p>
   </header>
 
   <div class="timer-bar" id="timerBar">
@@ -562,10 +566,7 @@ html,body{background:#0b1925!important} .wilderness{display:block!important;posi
     </button>
   </div>
 
-  <div class="diagram-panel" id="diagramPanel">
-    <button id="closeGuide" class="btn secondary" onclick="hideDiagram()">Close guide</button><div id="diagramSvgWrap"></div>
-    <div class="cue" id="diagramCue"></div>
-  </div>
+
 
   <main>
 
@@ -1272,9 +1273,9 @@ function showDiagram(id){
  const it=[...Object.values(WARM_ITEMS).flat(),...Object.values(COOL_ITEMS).flat()].find(x=>x.id===id);if(!it)return;
  const panel=document.getElementById('diagramPanel');guideReturnFocus=document.activeElement;
  document.getElementById('diagramSvgWrap').innerHTML=`<h2>${it.name}</h2><ol class="tutorial-steps">${GUIDES[id].map(x=>`<li>${x}</li>`).join('')}</ol>${['g1','g2','g3','f1','f3','c2','c3'].includes(id)?'<a class="btn secondary" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query='+encodeURIComponent(it.name+' physical therapy exercise demonstration')+'">Find a video demonstration ↗</a>':''}${it.sec&&!blocked.has(id)?`<button class="btn" onclick="hideDiagram();startTimer(${it.sec},'${it.name}','${id.startsWith('c')?KEY_COOL:KEY_WARM}','${id}')">Start timer</button>`:''}`;
- document.getElementById('diagramCue').textContent='Stay within comfortable movement. Stop if symptoms worsen.';panel.classList.add('active');panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');document.getElementById('closeGuide').focus();
+ document.getElementById('diagramCue').textContent='Stay within comfortable movement. Stop if symptoms worsen.';panel.classList.add('active');panel.scrollTop=0;document.body.classList.add('guide-open');panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');document.getElementById('closeGuide').focus({preventScroll:true});
 }
-function hideDiagram(){document.getElementById('diagramPanel').classList.remove('active');document.getElementById('diagramSvgWrap').innerHTML='';guideReturnFocus?.focus();}
+function hideDiagram(){document.body.classList.remove('guide-open');document.getElementById('diagramPanel').classList.remove('active');document.getElementById('diagramSvgWrap').innerHTML='';guideReturnFocus?.focus();}
 /* ---------------- spray wall ---------------- */
 async function saveClimb(climb){
   const db = await getDB();
@@ -1608,5 +1609,9 @@ function openAlpineTimer(){document.getElementById('alpineTimerModal').hidden=fa
 function closeAlpineTimer(){document.getElementById('alpineTimerModal').hidden=true}
 function adjustAlpineTimer(n){if(!timerState)return;timerState.remaining=Math.max(1,timerState.remaining+n);timerState.total=Math.max(timerState.total,timerState.remaining);updateTimerUI()}
 </script>
-<script>if(window.visualViewport){const vv=window.visualViewport;const adjust=()=>document.body.classList.toggle('keyboard-open',window.innerHeight-vv.height>150 && /INPUT|TEXTAREA/.test(document.activeElement?.tagName||''));vv.addEventListener('resize',adjust);document.addEventListener('focusout',()=>setTimeout(adjust,100));}</script></body>
+<script>if(window.visualViewport){const vv=window.visualViewport;const adjust=()=>document.body.classList.toggle('keyboard-open',window.innerHeight-vv.height>150 && /INPUT|TEXTAREA/.test(document.activeElement?.tagName||''));vv.addEventListener('resize',adjust);document.addEventListener('focusout',()=>setTimeout(adjust,100));}</script>  <div class="diagram-panel" id="diagramPanel">
+    <button id="closeGuide" class="btn secondary" onclick="hideDiagram()">Close guide</button><div id="diagramSvgWrap"></div>
+    <div class="cue" id="diagramCue"></div>
+  </div>
+</body>
 </html>
