@@ -1,0 +1,5 @@
+Climb OS 4.2 — authenticated coach connection
+Replace index.html and sw.js in the existing repository. Do not upload credentials.
+In Coach > Connect a real AI coach, enter the HTTPS URL of a compatible, eligible backend and its personal access token. The token is kept in session storage, not in the repository; reenter it when needed.
+Backend contract: POST JSON {messages, context, imageDataUrl}; return JSON {reply: string}. Accept Authorization: Bearer <personal access token>. Validate token server-side, restrict CORS to your GitHub Pages origin, support OPTIONS, limit requests and body sizes, and keep provider credentials server-side. Use an age-appropriate coaching policy, avoid intensive finger loading with unresolved swelling, and avoid medical diagnosis. Do not log photos or health context unnecessarily.
+No provider or backend is included or activated. Offline coach remains available by clearing endpoint.
