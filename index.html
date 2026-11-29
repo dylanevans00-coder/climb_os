@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ClimbOS — Training Log</title>
+<title>ClimbOS — Alpine 2.1</title>
 
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#101e1a">
+<meta name="theme-color" content="#0b1925">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -527,15 +527,18 @@ nav, .bottom-nav{backdrop-filter:blur(20px)}
 .timer-exit{border:0;background:transparent;color:#b5c8cc;padding:18px;margin-top:9px}
 @media(min-width:650px){body{background-size:cover}.app{box-shadow:0 0 80px #0009;background:#09141b90}}
 @media(prefers-reduced-motion:reduce){.view.active>*{animation:none!important}}
+
+/* Alpine 2.1: remove legacy landscape and opaque shell */
+html,body{background:#0b1925!important} .wilderness{display:block!important;position:fixed!important;inset:0!important;height:100%!important;background:linear-gradient(180deg,#07142012 0%,#07142055 42%,#071420d9 100%),url('./matterhorn.png?v=21') center 25%/cover no-repeat!important;z-index:0!important}.wilderness:after{display:none!important}.app{background:transparent!important;max-width:720px!important;box-shadow:none!important;border:0!important}header.top{background:#0b1925a8!important;padding:16px 20px!important}.top .wordmark h1{font-family:Georgia,serif;font-size:1.8rem!important}.top p{font-size:.65rem!important;letter-spacing:.16em;color:#f4c58e!important}main{padding:12px 16px 110px!important}.alpine-home{display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:flex-end;gap:12px!important;min-height:350px!important;padding:24px!important;border-radius:24px;background:linear-gradient(0deg,#081522ef,transparent 85%),url('./matterhorn.png?v=21') center 22%/cover!important;border:1px solid #ffffff40}.alpine-home h2{font-family:Georgia,serif;font-size:clamp(2.7rem,9vw,4rem)!important;line-height:.98!important;max-width:none!important;letter-spacing:-.045em!important}.alpine-home p{max-width:none!important;margin:0!important;color:#fff!important}.alpine-location{font-size:.68rem;letter-spacing:.19em;color:#ffd4a2;font-weight:700}.alpine-home .btn{background:#f3d2a8!important;color:#14232e!important;width:auto;padding:12px 18px}.card,.quick-tile{background:#122637d9!important;border-color:#c0d5e533!important}.goal-hero{background:#102435df!important}.quick-tiles{gap:10px!important}nav.tabs{background:#0d2033f2!important;border-color:#b4c9dc55!important;width:min(700px,calc(100% - 16px))!important}nav.tabs button.active{background:#f4d0a42b!important;color:#ffd6a5!important}nav.tabs button.active svg{stroke:#ffd6a5!important}.exercise-tile{background:#152b3d!important}.exercise-photo{min-height:140px}.alpine-banner{background-position:center 18%!important}.gym-launch{background:#f3d2a8!important;color:#14232e!important} @media(min-width:800px){.alpine-home{min-height:430px!important}} 
 </style>
 </head>
 <body>
-<div class="wilderness" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#526c59"/><stop offset=".65" stop-color="#263f32"/><stop offset="1" stop-color="#101e1a"/></linearGradient><linearGradient id="granite" x2=".8" y2="1"><stop stop-color="#a6af93"/><stop offset="1" stop-color="#3d5545"/></linearGradient><g id="pine"><path d="M0 0L-18 36H-9L-27 59H-13L-36 86H-5V105H5V86H36L13 59H27L9 36H18Z"/></g></defs><path fill="url(#sky)" d="M0 0h1440v900H0z"/><circle cx="1020" cy="155" r="57" fill="#eee0b0" opacity=".5"/><path d="M0 455L170 301 272 366 410 243 570 391 710 280 872 347 1000 253 1210 361 1440 269V900H0Z" fill="#647d63" opacity=".45"/><path d="M0 196L99 181 160 216 208 384 258 456 317 663 0 720Z" fill="url(#granite)"/><path d="M16 203L37 536M77 202L117 512M130 232L161 429M185 403L208 554" fill="none" stroke="#d3d4b3" opacity=".18" stroke-width="5"/><path d="M903 535L968 416Q1000 255 1074 228Q1164 204 1233 281L1267 449 1440 549V900H816Z" fill="url(#granite)"/><path d="M1074 228L1091 432 1046 567 987 662 1180 703 1267 449 1233 281Q1164 204 1074 228" fill="#b8b89b" opacity=".23"/><path d="M1121 260L1146 452M1166 266L1196 475M1211 304L1240 447" stroke="#e0dbb7" opacity=".17" stroke-width="4"/><path d="M0 683Q220 538 437 671T900 650T1440 600V900H0Z" fill="#233e30"/><g fill="#193326"><use href="#pine" transform="translate(65 449) scale(3)"/><use href="#pine" transform="translate(198 539) scale(2.4)"/><use href="#pine" transform="translate(1300 481) scale(3)"/><use href="#pine" transform="translate(1198 582) scale(2)"/><use href="#pine" transform="translate(1388 396) scale(4)"/></g><g fill="#10271e"><use href="#pine" transform="translate(3 525) scale(4)"/><use href="#pine" transform="translate(300 674) scale(2.4)"/><use href="#pine" transform="translate(1360 590) scale(3.8)"/><use href="#pine" transform="translate(1110 680) scale(2.6)"/></g></svg><div class="valley-mist"></div></div>
+<div class="wilderness" aria-hidden="true"></div>
 <div class="app">
 
   <header class="top topo">
     <div class="wordmark"><img class="brand-hold" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJoIiB4Mj0iLjgiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZWRmZmE1Ii8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2M1ZWQ3OSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdhYTY0MSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSIjMTIyYzI2Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjk0NTNiIiBzdHJva2Utd2lkdGg9IjIiPjxwYXRoIGQ9Ik0tNDAgMzcwUTgwIDEzMCAzMTAgODBUNTgwIDE5MCIvPjxwYXRoIGQ9Ik0tNDAgNDEwUTgwIDE3MCAzMTAgMTIwVDU4MCAyMzAiLz48cGF0aCBkPSJNLTQwIDQ1MFE4MCAyMTAgMzEwIDE2MFQ1ODAgMjcwIi8+PC9nPjxwYXRoIGQ9Ik0xMzEgMzE4UTEwMyAyODAgMTM5IDI0MEwyMDMgMTY2UTIzMCAxMzggMjczIDE1N0wzNDQgMTk1UTM3NCAyMTMgMzc5IDI1NUwzODQgMzA0UTM4NiAzNDQgMzQzIDM1OEwyMTAgMzgwUTE1OSAzODcgMTMxIDM0OFoiIGZpbGw9IiMwNzFkMTciIG9wYWNpdHk9Ii42NSIvPjxwYXRoIGQ9Ik0xMjcgMjk1UTEwNCAyNjEgMTQwIDIxOEwyMDEgMTQ4UTIyNSAxMjUgMjY1IDE0MEwzNDAgMTc4UTM3MyAxOTUgMzc3IDIzOEwzODEgMjgxUTM4NiAzMjIgMzQwIDMzNUwyMDcgMzYwUTE1NSAzNjcgMTMyIDMyOFoiIGZpbGw9InVybCgjaCkiLz48cGF0aCBkPSJNMTQyIDIzN1ExOTcgMjI3IDIzMCAxOThRMjY5IDE2NCAzNDAgMTkxIiBmaWxsPSJub25lIiBzdHJva2U9IiNmMWZmYjkiIHN0cm9rZS13aWR0aD0iMTMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNTcgMjc0UTIyOCAyNTkgMjU5IDIyMlEyODUgMjAzIDM0NiAyMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZmOTYzOSIgc3Ryb2tlLXdpZHRoPSIxNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGVsbGlwc2UgY3g9IjI2OCIgY3k9IjI5MSIgcng9IjE4IiByeT0iMTYiIGZpbGw9IiM3NDkzNDYiLz48ZWxsaXBzZSBjeD0iMjY4IiBjeT0iMjg4IiByeD0iMTAiIHJ5PSI5IiBmaWxsPSIjMjAzNTJhIi8+PHBhdGggZD0iTTI2NCAyODVsOCA2bS04IDBsOC02IiBzdHJva2U9IiM4YWE3NjEiIHN0cm9rZS13aWR0aD0iMiIvPjxnIGZpbGw9IiNmNGZmZTAiIG9wYWNpdHk9Ii40Ij48Y2lyY2xlIGN4PSIxODEiIGN5PSIzMDIiIHI9IjMiLz48Y2lyY2xlIGN4PSIyMDYiIGN5PSIzMjQiIHI9IjIiLz48Y2lyY2xlIGN4PSIzMTYiIGN5PSIyNTMiIHI9IjMiLz48Y2lyY2xlIGN4PSIzMDgiIGN5PSIzMDciIHI9IjIiLz48L2c+PC9zdmc+" alt=""><h1>ClimbOS<span class="dot">.</span></h1></div>
-    <p>A little chalk. A little progress.</p>
+    <p>ALPINE EDITION · 2.1</p>
   </header>
 
   <div class="timer-bar" id="timerBar">
@@ -561,13 +564,7 @@ nav, .bottom-nav{backdrop-filter:blur(20px)}
     <!-- ============ DASHBOARD ============ -->
     <section class="view active" id="view-dashboard">
 
-      <div class="home-hero">
-        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJoIiB4Mj0iLjgiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZWRmZmE1Ii8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2M1ZWQ3OSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdhYTY0MSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSIjMTIyYzI2Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjk0NTNiIiBzdHJva2Utd2lkdGg9IjIiPjxwYXRoIGQ9Ik0tNDAgMzcwUTgwIDEzMCAzMTAgODBUNTgwIDE5MCIvPjxwYXRoIGQ9Ik0tNDAgNDEwUTgwIDE3MCAzMTAgMTIwVDU4MCAyMzAiLz48cGF0aCBkPSJNLTQwIDQ1MFE4MCAyMTAgMzEwIDE2MFQ1ODAgMjcwIi8+PC9nPjxwYXRoIGQ9Ik0xMzEgMzE4UTEwMyAyODAgMTM5IDI0MEwyMDMgMTY2UTIzMCAxMzggMjczIDE1N0wzNDQgMTk1UTM3NCAyMTMgMzc5IDI1NUwzODQgMzA0UTM4NiAzNDQgMzQzIDM1OEwyMTAgMzgwUTE1OSAzODcgMTMxIDM0OFoiIGZpbGw9IiMwNzFkMTciIG9wYWNpdHk9Ii42NSIvPjxwYXRoIGQ9Ik0xMjcgMjk1UTEwNCAyNjEgMTQwIDIxOEwyMDEgMTQ4UTIyNSAxMjUgMjY1IDE0MEwzNDAgMTc4UTM3MyAxOTUgMzc3IDIzOEwzODEgMjgxUTM4NiAzMjIgMzQwIDMzNUwyMDcgMzYwUTE1NSAzNjcgMTMyIDMyOFoiIGZpbGw9InVybCgjaCkiLz48cGF0aCBkPSJNMTQyIDIzN1ExOTcgMjI3IDIzMCAxOThRMjY5IDE2NCAzNDAgMTkxIiBmaWxsPSJub25lIiBzdHJva2U9IiNmMWZmYjkiIHN0cm9rZS13aWR0aD0iMTMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNTcgMjc0UTIyOCAyNTkgMjU5IDIyMlEyODUgMjAzIDM0NiAyMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZmOTYzOSIgc3Ryb2tlLXdpZHRoPSIxNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGVsbGlwc2UgY3g9IjI2OCIgY3k9IjI5MSIgcng9IjE4IiByeT0iMTYiIGZpbGw9IiM3NDkzNDYiLz48ZWxsaXBzZSBjeD0iMjY4IiBjeT0iMjg4IiByeD0iMTAiIHJ5PSI5IiBmaWxsPSIjMjAzNTJhIi8+PHBhdGggZD0iTTI2NCAyODVsOCA2bS04IDBsOC02IiBzdHJva2U9IiM4YWE3NjEiIHN0cm9rZS13aWR0aD0iMiIvPjxnIGZpbGw9IiNmNGZmZTAiIG9wYWNpdHk9Ii40Ij48Y2lyY2xlIGN4PSIxODEiIGN5PSIzMDIiIHI9IjMiLz48Y2lyY2xlIGN4PSIyMDYiIGN5PSIzMjQiIHI9IjIiLz48Y2lyY2xlIGN4PSIzMTYiIGN5PSIyNTMiIHI9IjMiLz48Y2lyY2xlIGN4PSIzMDgiIGN5PSIzMDciIHI9IjIiLz48L2c+PC9zdmc+" alt="ClimbOS">
-        <div>
-          <h2>Find your flow.</h2>
-          <p>Good moves. Messy attempts. All part of your story.</p>
-        </div>
-      </div>
+      <div class="home-hero alpine-home"><div class="alpine-location">SWISS ALPS / ZERMATT</div><h2>Find your<br>next summit.</h2><p>Your climbing journey, one move at a time.</p><button class="btn" onclick="goTo('coach')">Talk to your coach →</button></div>
 
       <button class="btn gym-launch" onclick="goTo('gym');renderGym()">At the gym <span>Quick log · rest · notes</span></button><div class="quick-tiles">
         <button class="quick-tile" onclick="goTo('warmup')">
@@ -1657,7 +1654,7 @@ applyInjuryFlagUI();
 
 if('serviceWorker' in navigator){
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(()=>{ /* offline caching unavailable, app still works */ });
+    navigator.serviceWorker.register('sw.js?v=alpine21', {updateViaCache:'none'}).catch(()=>{ /* offline caching unavailable, app still works */ });
   });
 }
 function openAlpineTimer(){document.getElementById('alpineTimerModal').hidden=false;document.getElementById('alpineTimerToggle').textContent='Pause'}
