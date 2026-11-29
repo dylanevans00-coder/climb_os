@@ -535,6 +535,9 @@ html,body{background:#0b1925!important} .wilderness{display:block!important;posi
 
 /* Expedition visual system — no wallpaper behind tools */
 :root{--bg:#10191e;--bg-alt:#10191e;--panel:#18252c;--panel-alt:#22333b;--line:#34454d;--chalk:#f4f1e9;--muted:#b5c5ca;--accent:#ffb05b;--accent-dim:#513a28;--teal:#8ed7df;--radius:12px}html,body{background:#10191e!important}.wilderness{display:none!important}.app{max-width:1120px!important}header.top{background:#10191e!important;border-bottom:1px solid #34454d!important}.top .wordmark h1{font-family:'Space Grotesk',sans-serif!important;letter-spacing:-.07em!important}.topo{background-image:none!important}main{padding:18px 20px 110px!important}.exp-hero{position:relative;overflow:hidden;min-height:390px;border-radius:16px;padding:26px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;background:linear-gradient(90deg,#0a161ee8 0%,#0a161e70 48%,transparent 100%),linear-gradient(0deg,#0a161e80,transparent 65%),url('matterhorn.png') center 30%/cover;color:#fff}.exp-kicker{position:absolute;top:22px;left:26px;right:26px;display:flex;justify-content:space-between;gap:8px;font-size:10px;letter-spacing:.12em;font-weight:700}.exp-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(56px,9vw,110px);font-weight:700;letter-spacing:-.09em;line-height:.86;margin:24px 0 14px}.exp-title em{font-style:normal;color:#ffb05b}.exp-hero p{font-size:15px;margin-bottom:20px}.exp-primary{background:#ffb05b;color:#182127;border:0;border-radius:6px;padding:14px 18px;font-weight:700}.exp-coordinate{font-size:10px;letter-spacing:.15em;margin-top:18px;color:#dce6e8}.exp-heading{margin:28px 0 14px}.exp-heading span{font-size:10px;letter-spacing:.17em;color:#8ed7df;font-weight:700}.exp-heading h2{font-size:clamp(24px,4vw,38px);letter-spacing:-.05em;margin-top:5px}.exp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:20px}.exp-tile{display:flex;flex-direction:column;align-items:flex-start;text-align:left;justify-content:space-between;gap:12px;min-height:130px;padding:16px;border:1px solid #34454d;border-radius:10px;background:#18252c;color:#f4f1e9}.exp-tile small{font-size:10px;letter-spacing:.09em}.exp-tile strong{font-size:clamp(17px,3vw,26px);letter-spacing:-.04em}.exp-tile span{font-size:12px;opacity:.85}.exp-tile.orange{background:#ffb05b;color:#182127;border:0}.exp-tile.ice{background:#9bd8df;color:#14282e;border:0}.card a{color:#9bd8df;display:inline-block;padding:10px 0}.goal-hero{background:#1a2b34!important;border:1px solid #34454d!important}.alpine-banner{background:#20323b!important;min-height:unset!important}.tabs{max-width:1120px!important}.card,.tutorial-card{background:#18252c!important}.view.active>*{animation:none!important}@media(max-width:600px){main{padding:12px 12px 100px!important}.exp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.exp-hero{min-height:350px;padding:20px}.exp-kicker{left:20px;right:20px}.exp-kicker span{max-width:110px;text-align:right}.exp-tile{padding:13px;min-height:118px}} 
+
+/* Mobile-first 4.1 */
+.app{max-width:600px!important;width:100%;margin:auto;overflow:clip;background:#10191e!important}header.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px!important}header.top p{margin:0!important;font-size:9px!important;white-space:nowrap}.brand-hold{width:38px!important;height:38px!important;border-radius:10px!important}header.top .wordmark h1{font-size:23px!important}main{padding:12px 14px calc(100px + env(safe-area-inset-bottom))!important}.exp-hero{min-height:280px;padding:18px;border-radius:18px}.exp-title{font-size:clamp(48px,13vw,76px)}.exp-kicker{left:18px;right:18px;top:16px}.exp-heading{margin:22px 0 10px}.exp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.exp-tile{min-height:104px;padding:12px;border-radius:14px}.exp-tile strong{font-size:20px}.exp-tile small{font-size:9px}.exp-coordinate{display:none}.exp-primary,.btn,.guide-btn,.coach-pills button{min-height:44px}input:not([type=checkbox]),select,textarea{font-size:16px!important;max-width:100%}nav.tabs{width:min(600px,100%)!important;bottom:0!important;border-radius:0!important;border:0!important;border-top:1px solid #34454d!important;background:#10191ef7!important;padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important}nav.tabs .row{max-width:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}nav.tabs button{min-height:54px;font-size:11px;gap:4px}nav.tabs button svg{width:23px;height:23px}nav.tabs button.active{color:#ffb05b!important;background:#513a28!important}nav.tabs button.active svg{stroke:#ffb05b!important}.coach-intro{padding:14px}.coach-messages{max-height:45dvh;min-height:140px}.coach-bubble{font-size:15px;max-width:95%}.coach-compose textarea{min-height:64px}.coach-actions{flex-wrap:nowrap}.coach-actions button{min-width:0}.coach-pills button{font-size:13px}.card{padding:16px!important}.goal-hero .countdown{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}.goal-hero .countdown>div{display:block!important}.goal-hero .countdown .n{font-size:24px}.goal-hero .countdown .l{font-size:10px}.mobile-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.mobile-links button{min-height:48px}.timer-bar{max-width:100%}.wall-scroll{max-height:55dvh}.backup-card{margin-bottom:16px}body.keyboard-open nav.tabs{display:none}body.keyboard-open main{padding-bottom:24px!important}
 </style>
 </head>
 <body>
@@ -542,8 +545,8 @@ html,body{background:#0b1925!important} .wilderness{display:block!important;posi
 <div class="app">
 
   <header class="top topo">
-    <div class="wordmark"><img class="brand-hold" src="icon-180.png?v=30" alt=""><h1>ClimbOS<span class="dot">.</span></h1></div>
-    <p>EXPEDITION / 04</p>
+    <div class="wordmark"><img class="brand-hold" src="icon-180.png?v=41" alt=""><h1>ClimbOS<span class="dot">.</span></h1></div>
+    <p>EXPEDITION / 4.1</p>
   </header>
 
   <div class="timer-bar" id="timerBar">
@@ -572,7 +575,7 @@ html,body{background:#0b1925!important} .wilderness{display:block!important;posi
 <div class="exp-hero"><div class="exp-kicker">FIELD NOTES / 001 <span>CLIMB • EXPLORE • LEARN</span></div><div class="exp-title">Beyond<br>the <em>wall.</em></div><p>Every ascent starts somewhere.</p><button class="exp-primary" onclick="goTo('warmup')">Prepare for your session ↗</button><div class="exp-coordinate">ALPINE FIELD SERIES / 01</div></div>
 <div class="exp-heading"><span>01 / SESSION TOOLS</span><h2>Ready when you are.</h2></div>
 <div class="exp-grid"><button class="exp-tile orange" onclick="goTo('gym');renderGym()"><small>01 / LIVE SESSION</small><strong>At the gym ↗</strong><span>Attempts, sends & rest</span></button><button class="exp-tile ice" onclick="startTimer(180,'Rest',null,null)"><small>02 / RECOVER</small><strong>03:00</strong><span>Start rest timer</span></button><button class="exp-tile" onclick="goTo('spraywall')"><small>03 / ROUTE LAB</small><strong>Build a climb ↗</strong><span>Import a wall photo</span></button><button class="exp-tile" onclick="goTo('coach')"><small>04 / COACH</small><strong>Get unstuck ↗</strong><span>Talk through your beta</span></button><button class="exp-tile" onclick="goTo('cooldown')"><small>05 / RESET</small><strong>Cooldown ↗</strong><span>Guided mobility</span></button><button class="exp-tile" onclick="goTo('journal')"><small>06 / FIELD NOTES</small><strong>Journal ↗</strong><span>Photos & memories</span></button></div>
-<div class="exp-heading"><span>02 / THE OBJECTIVE</span><h2>Your ascent.</h2></div>
+<div class="mobile-links"><button class="btn secondary" onclick="goTo('log')">Log session</button><button class="btn secondary" onclick="goTo('progress')">View progress</button></div><div class="exp-heading"><span>02 / THE OBJECTIVE</span><h2>Your ascent.</h2></div>
       <div class="flag-banner" id="flagBanner">
         <div class="t">Finger status requires assessment</div>
         <div class="d">Hard finger loading isn't recommended while your flagged issue remains unresolved. Clear the flag on the Injury card once it's checked out.</div>
@@ -818,21 +821,12 @@ html,body{background:#0b1925!important} .wilderness{display:block!important;posi
       </button>
       <button class="tab-btn" data-view="warmup" onclick="goTo('warmup')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-        Warmup
+        Train
       </button>
-      <button class="tab-btn" data-view="log" onclick="goTo('log')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
-        Log
-      </button>
-      <button class="tab-btn" data-view="cooldown" onclick="goTo('cooldown')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3v6a6 6 0 0012 0V3M4 21h16"/></svg>
-        Cooldown
-      </button>
-      <button class="tab-btn" data-view="progress" onclick="goTo('progress')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M11 19V5M18 19v-7"/></svg>
-        Progress
-      </button>
-      <button class="tab-btn" data-view="coach" onclick="goTo('coach')">
+      
+      
+      
+      <button class="tab-btn" data-view="spraywall" onclick="goTo('spraywall')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19L9 5l6 9 5-5"/><circle cx="9" cy="5" r="2"/><circle cx="15" cy="14" r="2"/></svg>Routes</button><button class="tab-btn" data-view="explore" onclick="goTo('explore')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4z"/></svg>Explore</button><button class="tab-btn" data-view="coach" onclick="goTo('coach')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h11a2 2 0 012 2v13l-3-2-3 2-3-2-3 2V6a2 2 0 012-2z"/><path d="M9 9h6M9 13h6"/></svg>
         Coach
       </button>
@@ -1614,5 +1608,5 @@ function openAlpineTimer(){document.getElementById('alpineTimerModal').hidden=fa
 function closeAlpineTimer(){document.getElementById('alpineTimerModal').hidden=true}
 function adjustAlpineTimer(n){if(!timerState)return;timerState.remaining=Math.max(1,timerState.remaining+n);timerState.total=Math.max(timerState.total,timerState.remaining);updateTimerUI()}
 </script>
-</body>
+<script>if(window.visualViewport){const vv=window.visualViewport;const adjust=()=>document.body.classList.toggle('keyboard-open',window.innerHeight-vv.height>150 && /INPUT|TEXTAREA/.test(document.activeElement?.tagName||''));vv.addEventListener('resize',adjust);document.addEventListener('focusout',()=>setTimeout(adjust,100));}</script></body>
 </html>
