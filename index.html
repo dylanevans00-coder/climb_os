@@ -467,6 +467,66 @@ html{background:#101e1a}.wilderness{z-index:0}.app{position:relative;z-index:1}.
 @media(max-width:799px){.wilderness{height:100svh;background:#263f32}.wilderness svg{position:absolute;top:0;left:0;width:100%;height:auto;aspect-ratio:1440/900;opacity:1;transform:scale(1.08);transform-origin:top center}.wilderness::after{background:linear-gradient(180deg,transparent 0,#101e1a22 150px,#101e1a70 350px,#101e1abd 100%)}.app{background:linear-gradient(180deg,#101e1a08,#101e1a22 220px,#101e1a99 500px)}header.top{background:#101e1a33}.home-hero{margin-top:45px;padding:22px 14px;background:#101e1a9c;border:1px solid #d5e4c526;border-radius:24px;backdrop-filter:blur(4px)}.card,.quick-tile,.stat{background-color:#192b24ed}.quick-tile:first-child{background:var(--accent)}main{padding-left:16px;padding-right:16px}}
 
 .goal-hero .grade-target{display:flex;flex-direction:column;gap:8px;line-height:1.15;margin:12px 0 16px;letter-spacing:-.04em}.goal-hero .project-label{font-size:1rem;line-height:1.5;letter-spacing:.02em;color:var(--muted);font-weight:500}.goal-hero .countdown{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.goal-hero .countdown>*{min-width:0;overflow-wrap:anywhere}.goal-hero .countdown .l{line-height:1.5}.home-hero>div{min-width:0}.home-hero h2,.home-hero p{overflow-wrap:anywhere}.goal-hero .sub{line-height:1.6}.quick-tile>div{min-width:0}.btn{white-space:normal;overflow-wrap:anywhere}.goal-hero .label{line-height:1.5}@media(max-width:360px){.goal-hero{padding:19px}.goal-hero .countdown{grid-template-columns:1fr;gap:14px}.goal-hero .countdown>div{display:flex;align-items:baseline;gap:10px}.home-hero{align-items:flex-start}.home-hero img{width:52px;height:52px}}
+
+/* Coach workspace */
+.coach-intro{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+.coach-kicker{font-size:.72rem;color:var(--accent);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.coach-intro h2{font-size:1.65rem;margin:8px 0}.coach-intro p{color:var(--muted);line-height:1.5;font-size:.9rem}
+.coach-pills{display:flex;gap:8px;overflow-x:auto;padding:3px 0 14px}.coach-pills button{flex:none;border:1px solid var(--line);background:var(--panel-alt);color:var(--chalk);border-radius:99px;padding:10px 13px;font:inherit;font-size:.78rem}
+.coach-messages{display:flex;flex-direction:column;gap:12px;min-height:190px;max-height:52vh;overflow-y:auto;padding:6px 0 18px}
+.coach-bubble{max-width:93%;border:1px solid var(--line);border-radius:15px;padding:12px 14px;line-height:1.55;font-size:.89rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.coach-bubble.user{align-self:flex-end;background:var(--accent-dim)}.coach-bubble.assistant{align-self:flex-start;background:var(--panel)}
+.coach-compose{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px}
+.coach-compose textarea{width:100%;min-height:82px;background:var(--bg-alt);color:var(--chalk);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;resize:vertical}
+.coach-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px}.coach-actions button{flex:1;min-width:100px}
+.coach-note{color:var(--muted);font-size:.76rem;line-height:1.5;margin:10px 0}.coach-status{font-size:.8rem;color:var(--accent);margin:8px 0}
+.coach-setting{margin-top:16px}.coach-setting summary{cursor:pointer;color:var(--muted);font-size:.84rem}.coach-setting input{width:100%;margin:8px 0;background:var(--bg-alt);color:var(--chalk);padding:11px;border:1px solid var(--line);border-radius:9px}
+
+/* ALPINE EDITION — visual system */
+:root{--bg:#09141b;--bg-alt:#0c1b24;--panel:#14232b;--panel-alt:#203440;--line:#344b53;--chalk:#f6f5ee;--muted:#aebdc4;--accent:#c8e98b;--accent-dim:#334c38;--radius:19px}
+body{background:linear-gradient(180deg,rgba(7,18,25,.30),#09141b 780px),url('matterhorn.png') center top / min(100%,800px) auto no-repeat fixed,#09141b}
+header.top{background:rgba(7,19,27,.56);backdrop-filter:blur(18px);border-bottom:1px solid #ffffff22}
+header.top h1{letter-spacing:-.055em;font-size:1.55rem}
+main{padding-top:20px}
+.card{background:rgba(13,29,38,.83);backdrop-filter:blur(16px);border:1px solid #ffffff20;box-shadow:0 12px 35px #00000020}
+.goal-hero{background:linear-gradient(115deg,rgba(13,33,43,.90),rgba(25,52,58,.65)),url('matterhorn.png') center 38%/cover!important;border:1px solid #ffffff3a;min-height:180px}
+.quick-tile{background:rgba(19,38,48,.88)!important;border:1px solid #ffffff25!important;backdrop-filter:blur(10px);border-radius:18px!important}
+button.btn{border-radius:14px}
+nav, .bottom-nav{backdrop-filter:blur(20px)}
+.alpine-banner{position:relative;overflow:hidden;border-radius:24px;min-height:240px;padding:25px 22px;margin-bottom:15px;background:linear-gradient(90deg,rgba(5,17,27,.82),rgba(6,21,32,.18)),url('matterhorn.png') center 38%/cover;border:1px solid #ffffff3d;box-shadow:0 20px 40px #0005}
+.alpine-banner .eyebrow,.timer-overline{font-size:.67rem;letter-spacing:.2em;font-weight:700;color:#d7e8ed}
+.alpine-banner h2{font-size:2.4rem;line-height:1.05;margin:23px 0 12px;letter-spacing:-.06em;color:white}
+.alpine-banner p{font-size:.86rem;color:#f1f4f3}
+.banner-pill{display:inline-block;margin-top:20px;font-size:.68rem;letter-spacing:.11em;padding:8px 12px;border-radius:99px;background:#d6ebaf;color:#172c27;font-weight:800}
+.warm-alert{border-left:3px solid #e8bd78;background:#4c382a88;padding:12px 14px;margin-bottom:16px;border-radius:7px 12px 12px 7px;color:#f4dfc6;font-size:.8rem;line-height:1.5}
+#view-warmup .card{padding:14px}
+#view-warmup .card h3{font-size:1.04rem;margin:3px 2px 14px}
+.exercise-tile{display:flex;min-height:122px;background:#132630;border:1px solid #ffffff18;border-radius:16px;overflow:hidden;margin-bottom:10px}
+.exercise-tile.done{opacity:.67}
+.exercise-photo{position:relative;width:38%;min-width:116px;background-size:cover;background-position:center}
+.exercise-photo:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,#13263033)}
+.exercise-photo span{position:absolute;z-index:1;top:9px;left:9px;background:#0b1d25cc;color:white;border-radius:8px;padding:5px 7px;font-size:.67rem}
+.exercise-body{flex:1;min-width:0;padding:12px 10px;display:flex;flex-direction:column;justify-content:center}
+.exercise-name{font-size:.85rem;font-weight:700;line-height:1.28}
+.exercise-meta{font-size:.73rem;color:#a9bec5;margin-top:5px}
+.exercise-actions{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+.exercise-actions button{border:1px solid #ffffff25;border-radius:9px;padding:8px 9px;font-size:.71rem;font-weight:700;background:#253c47;color:#eff6f2}
+.exercise-actions .exercise-start{background:#d2eb9b;color:#1c302a;border-color:transparent}
+.alpine-timer-modal[hidden]{display:none!important}
+.alpine-timer-modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:#061017e8;backdrop-filter:blur(22px);padding:20px}
+.alpine-timer-sheet{width:min(400px,100%);padding:30px 20px;text-align:center;border:1px solid #ffffff38;border-radius:28px;background:linear-gradient(#102633de,#091820f0),url('matterhorn.png') center/cover;box-shadow:0 20px 70px #0009}
+.alpine-timer-sheet h2{font-size:1.4rem;margin:15px 0 26px}
+.alpine-ring{--progress:0%;width:235px;height:235px;margin:0 auto 26px;border-radius:50%;background:conic-gradient(#d4ef9a var(--progress),#ffffff25 var(--progress));display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.alpine-ring:before{content:'';position:absolute;inset:10px;border-radius:50%;background:#10252d}
+.alpine-ring div,.alpine-ring small{position:relative;z-index:1}
+.alpine-ring div{font-family:'Space Grotesk',sans-serif;font-size:3.5rem;font-weight:700;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.alpine-ring small{letter-spacing:.2em;font-size:.65rem;color:#b5c8cc}
+.alpine-timer-controls{display:flex;gap:9px}
+.alpine-timer-controls button{flex:1;border:1px solid #ffffff30;background:#2b414b;color:white;padding:14px 4px;border-radius:12px;font-weight:700}
+.alpine-timer-controls .primary{background:#d4ef9a;color:#16251c;border:0}
+.timer-exit{border:0;background:transparent;color:#b5c8cc;padding:18px;margin-top:9px}
+@media(min-width:650px){body{background-size:cover}.app{box-shadow:0 0 80px #0009;background:#09141b90}}
+@media(prefers-reduced-motion:reduce){.view.active>*{animation:none!important}}
 </style>
 </head>
 <body>
@@ -573,8 +633,10 @@ html{background:#101e1a}.wilderness{z-index:0}.app{position:relative;z-index:1}.
 
     <!-- ============ WARMUP ============ -->
     <section class="view" id="view-warmup">
-      <h2 style="margin-bottom:4px;">Warmup</h2>
-      <p class="fine-print" style="margin-bottom:14px;">Preset routine — check items off as you go. Resets each time you open this tab on a new day.</p>
+      <div class="alpine-banner"><div class="eyebrow">THE ASCENT / PREPARATION</div><h2>Move well.<br>Climb higher.</h2><p>Build momentum before you touch the wall.</p><div class="banner-pill">ALPINE WARM-UP · 15–20 MIN</div></div>
+      <div class="warm-alert">Your left ring finger is still swollen. Skip loaded hangs and painful grips until a qualified clinician assesses it. Stop if symptoms worsen.</div>
+      <h2 style="margin-bottom:4px;">Your warm-up</h2>
+      <p class="fine-print" style="margin-bottom:14px;">Tap an exercise for a visual guide. Start its timer when ready.</p>
       <div class="card">
         <h3>General mobility</h3>
         <div id="warm-general"></div>
@@ -755,6 +817,16 @@ html{background:#101e1a}.wilderness{z-index:0}.app{position:relative;z-index:1}.
 
 <section class="view" id="view-gym"><h2>At the gym</h2><p class="fine-print">One problem at a time. Rest whenever you need.</p><div class="card"><label for="gym-name">Problem / project</label><input id="gym-name" placeholder="Name or wall color" oninput="updateGym()"><label for="gym-grade">Grade</label><select id="gym-grade" onchange="updateGym()"><option>V0</option><option>V1</option><option>V2</option><option>V3</option><option>V4</option><option>V5</option><option>V6</option><option>V7</option><option>V8</option><option>V9</option><option>V10</option></select><p id="gym-count" class="gym-count" role="status"></p><div class="quick-tiles"><button class="btn gym-big" onclick="gymAttempt()">+ Attempt</button><button class="btn gym-big secondary" onclick="gymSend()" id="gym-send">Sent it</button></div><button class="btn secondary" onclick="gymUndo()">Undo attempt</button><button class="btn secondary gym-rest" onclick="gymRest()" id="gym-rest">Start rest</button><p id="rest-clock" class="gym-count" aria-label="Elapsed rest time">00:00</p><label for="gym-note">What clicked? What will you try next?</label><textarea id="gym-note" oninput="updateGym()"></textarea><button class="btn" onclick="saveGym()">Save problem</button><p id="gym-status" role="status"></p></div><button class="btn secondary" onclick="goTo('dashboard')">Back to home</button></section>
 <div class="card backup-card"><h3>Your data, kept close.</h3><p class="fine-print">Download a backup with logs, journal, wall photos, route drawings, and drafts. Keep it somewhere safe before switching phones.</p><div class="wall-actions"><button class="btn secondary" onclick="exportBackup()">Download backup</button><button class="btn secondary" onclick="document.getElementById('backup-file').click()">Restore backup</button></div><input hidden id="backup-file" type="file" accept="application/json,.json" onchange="restoreBackup(event)"><p id="data-status" role="status" aria-live="polite"></p><p id="draft-status" role="status" class="fine-print"></p></div>
+
+<section class="view" id="view-coach">
+  <div class="coach-intro"><div class="coach-kicker">CLIMB OS / COACH</div><h2>Get unstuck.</h2><p>Tell me what happened on the wall. We'll turn a frustrating attempt into a useful next step.</p></div>
+  <div class="card"><div class="row"><strong>December objective</strong><span class="grade-badge">V8</span></div><p class="fine-print" style="margin-top:9px">Baseline V6 · Close to V7 · Finger limitation · 4 sessions/week</p><p class="coach-note">Your previously dislocated ring finger is still swollen. Avoid maximal finger loading until a clinician evaluates it. Coaching is not a medical assessment.</p></div>
+  <div class="coach-pills"><button onclick="coachPrompt('I keep cutting feet on overhangs. Help me diagnose why.')">Cutting feet</button><button onclick="coachPrompt('I am close to sending V7. Help me plan my next projecting session.')">V7 breakthrough</button><button onclick="coachPrompt('Analyze my recent sessions and suggest what to focus on next.')">Review progress</button><button onclick="coachPrompt('Help me improve without aggravating my swollen ring finger.')">Finger-safe plan</button></div>
+  <div id="coachMessages" class="coach-messages" role="log" aria-live="polite"></div>
+  <div class="coach-compose"><label for="coachInput">Ask your climbing coach</label><textarea id="coachInput" placeholder="I keep falling on the last move of a V7..." maxlength="2500"></textarea><div class="coach-actions"><button class="btn secondary" id="coachPhotoBtn" onclick="document.getElementById('coachPhoto').click()">+ Photo</button><input type="file" id="coachPhoto" accept="image/*" hidden onchange="coachSelectPhoto(event)"><button class="btn" id="coachSend" onclick="coachSend()">Get feedback</button></div><div id="coachPhotoLabel" class="coach-note"></div><div id="coachStatus" class="coach-status" role="status"></div></div>
+  <details class="coach-setting"><summary>Connect a real AI coach (optional)</summary><p class="coach-note">Enter the HTTPS address of your own secure AI endpoint. The app never stores an API key. Your endpoint should accept POST JSON with messages, context, and optional imageDataUrl, and return {reply:"..."}. Without an endpoint, the built-in coach gives rule-based guidance.</p><label for="coachEndpoint">Secure coach endpoint URL</label><input id="coachEndpoint" type="url" placeholder="https://your-backend.example/api/coach"><button class="btn secondary" onclick="coachSaveEndpoint()">Save endpoint</button><p class="coach-note">When connected, your messages, selected image, and recent training records are sent to that endpoint. Only use a service you trust. Do not put an AI provider secret key here.</p></details>
+  <button class="btn secondary" style="margin-top:14px" onclick="coachClear()">Clear conversation</button>
+</section>
   </main>
 
   <nav class="tabs">
@@ -779,9 +851,9 @@ html{background:#101e1a}.wilderness{z-index:0}.app{position:relative;z-index:1}.
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M11 19V5M18 19v-7"/></svg>
         Progress
       </button>
-      <button class="tab-btn" data-view="journal" onclick="goTo('journal')">
+      <button class="tab-btn" data-view="coach" onclick="goTo('coach')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h11a2 2 0 012 2v13l-3-2-3 2-3-2-3 2V6a2 2 0 012-2z"/><path d="M9 9h6M9 13h6"/></svg>
-        Journal
+        Coach
       </button>
     </div>
   </nav>
@@ -806,6 +878,9 @@ html{background:#101e1a}.wilderness{z-index:0}.app{position:relative;z-index:1}.
   </div>
 </div>
 
+<div class="alpine-timer-modal" id="alpineTimerModal" role="dialog" aria-modal="true" aria-label="Exercise timer" hidden>
+  <div class="alpine-timer-sheet"><div class="timer-overline">CLIMB OS / SESSION TIMER</div><h2 id="alpineTimerName">Warm-up</h2><div class="alpine-ring" id="alpineTimerRing"><div id="alpineTimerClock">00:00</div><small>REMAINING</small></div><div class="alpine-timer-controls"><button onclick="adjustAlpineTimer(-15)">−15s</button><button class="primary" id="alpineTimerToggle" onclick="toggleTimerRun()">Pause</button><button onclick="adjustAlpineTimer(15)">+15s</button></div><button class="timer-exit" onclick="stopTimer()">End timer</button></div>
+</div>
 <script>
 /* ---------------- storage helpers ---------------- */
 const KEY_SESSIONS = 'climbos_sessions';
@@ -828,19 +903,19 @@ function save(key, val){
 /* ---------------- preset checklists ---------------- */
 const WARM_ITEMS = {
   general: [
-    {id:'g1', name:'Arm circles & shoulder rolls', meta:'1 min', sec:60},
-    {id:'g2', name:'Cat-cow / spine mobility', meta:'1 min', sec:60},
+    {id:'g1', name:'Dynamic lunge & hip opener', meta:'1 min', sec:60},
+    {id:'g2', name:'Thoracic rotation', meta:'1 min', sec:60},
     {id:'g3', name:'Light cardio (jump rope / row)', meta:'3–5 min', sec:240},
   ],
   fingers: [
     {id:'f1', name:'Wrist circles & flicks', meta:'1 min', sec:60},
-    {id:'f2', name:'Finger extensions with band', meta:'2×15'},
-    {id:'f3', name:'Light dead hang, open hand', meta:'2×10s'},
+    {id:'f2', name:'Gentle finger range of motion (only if comfortable)', meta:'1 min', sec:60},
+    {id:'f3', name:'Shoulder blade activation without finger loading', meta:'1 min', sec:60},
   ],
   ramp: [
     {id:'r1', name:'Easy traverse, big holds', meta:'5 min', sec:300},
-    {id:'r2', name:'Climb 3 grades below your max', meta:'3 problems'},
-    {id:'r3', name:'Climb 1–2 grades below your max', meta:'2–3 problems'},
+    {id:'r2', name:'Easy movement on comfortable holds, if cleared', meta:'3 problems'},
+    {id:'r3', name:'Gradually increase intensity only if cleared', meta:'2–3 problems'},
   ]
 };
 const COOL_ITEMS = {
@@ -855,18 +930,15 @@ const COOL_ITEMS = {
   ]
 };
 
+const EXERCISE_VISUALS={g1:'exercise-lunge.webp',g2:'exercise-rotation.webp',g3:'exercise-lunge.webp',f1:'exercise-band.webp',f2:'exercise-band.webp',f3:'exercise-scapula.webp',r1:'exercise-scapula.webp',r2:'exercise-lunge.webp',r3:'exercise-rotation.webp',c1:'exercise-band.webp',c2:'exercise-scapula.webp',c3:'exercise-lunge.webp',c4:'exercise-band.webp'};
 function renderChecklist(containerId, items, storeKey){
-  const state = load(storeKey, {});
-  const el = document.getElementById(containerId);
-  el.innerHTML = items.map(it => `
-    <div class="check-item ${state[it.id] ? 'done':''}">
-      <button class="box" aria-label="${it.name}" aria-pressed="${!!state[it.id]}" onclick="toggleCheck('${storeKey}','${it.id}')"></button>
-      <div class="txt" onclick="toggleCheck('${storeKey}','${it.id}')"><div class="name">${it.name}</div>${it.meta ? `<div class="meta">${it.meta}</div>`:''}</div>
-      ${["g1","g2","g3","f1","r1","c1","c2","c3","c4"].includes(it.id) ? `<button class="guide-btn" onclick="showDiagram('${it.id}')">View guide</button>` : ""}
-      ${it.sec ? `<button aria-label="Start timer: ${it.name}" class="timer-btn" onclick="event.stopPropagation(); startTimer(${it.sec}, '${it.name.replace(/'/g,"\\'")}', '${storeKey}', '${it.id}')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-      </button>` : ''}
-    </div>`).join('');
+  const state=load(storeKey,{}); const el=document.getElementById(containerId);
+  el.innerHTML=items.map((it,index)=>`<div class="exercise-tile ${state[it.id]?'done':''}">
+    <div class="exercise-photo" style="background-image:url('${EXERCISE_VISUALS[it.id]||'matterhorn.png'}')"><span>${String(index+1).padStart(2,'0')}</span></div>
+    <div class="exercise-body"><div class="exercise-name">${it.name}</div><div class="exercise-meta">${it.meta||'Move with control'}</div><div class="exercise-actions">
+    <button class="exercise-check" aria-pressed="${!!state[it.id]}" onclick="toggleCheck('${storeKey}','${it.id}')">${state[it.id]?'✓ Completed':'Mark done'}</button>
+    ${it.sec?`<button class="exercise-start" onclick="startTimer(${it.sec},'${it.name.replace(/'/g,"\'")}','${storeKey}','${it.id}')">▶ ${Math.ceil(it.sec/60)} min</button>`:''}
+    </div></div></div>`).join('');
 }
 function toggleCheck(storeKey, id){
   const state = load(storeKey, {});
@@ -1073,7 +1145,7 @@ function startTimer(seconds, label, storeKey, itemId){
   timerState = { remaining: seconds, total: seconds, running: true, label, storeKey, itemId, intervalId: null };
   document.getElementById('timerBar').classList.add('active');
   document.getElementById('timerLabel').textContent = label;
-  showDiagram(itemId);
+  openAlpineTimer();
   updateTimerUI();
   runTimerInterval();
 }
@@ -1093,6 +1165,9 @@ function runTimerInterval(){
 function updateTimerUI(){
   if(!timerState) return;
   document.getElementById('timerClock').textContent = fmtTime(timerState.remaining);
+  const large=document.getElementById('alpineTimerClock');if(large)large.textContent=fmtTime(timerState.remaining);
+  const ring=document.getElementById('alpineTimerRing');if(ring)ring.style.setProperty('--progress',`${100*(timerState.total-timerState.remaining)/timerState.total}%`);
+  const title=document.getElementById('alpineTimerName');if(title)title.textContent=timerState.label;
   document.getElementById('timerLabel').textContent = timerState.label;
   document.getElementById('timerIcon').innerHTML = timerState.running
     ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'
@@ -1101,13 +1176,14 @@ function updateTimerUI(){
 function toggleTimerRun(){
   if(!timerState) return;
   timerState.running = !timerState.running;
+  const toggle=document.getElementById('alpineTimerToggle');if(toggle)toggle.textContent=timerState.running?'Pause':'Resume';
   updateTimerUI();
 }
 function stopTimer(){
   if(timerState && timerState.intervalId) clearInterval(timerState.intervalId);
   timerState = null;
   document.getElementById('timerBar').classList.remove('active');
-  hideDiagram();
+  closeAlpineTimer();
 }
 function timerDone(){
   clearInterval(timerState.intervalId);
@@ -1535,6 +1611,44 @@ async function restoreBackup(evt){const file=evt.target.files?.[0];if(!file)retu
 }
 initDrafts();renderGym();
 
+
+/* ---------------- coaching ---------------- */
+const COACH_HISTORY_KEY='climbos_coach_history_v1';
+const COACH_ENDPOINT_KEY='climbos_coach_endpoint_v1';
+let coachHistory=load(COACH_HISTORY_KEY,[]).filter(x=>x&&['user','assistant'].includes(x.role)&&typeof x.content==='string').slice(-30);
+let coachImage=null;
+function coachContext(){
+ const sessions=load(KEY_SESSIONS,[]);
+ return {goal:'V8 by Dec 31 2026',consistentGrade:'V6',projectStatus:'close to V7',weeklySessions:4,limiter:'fingers',finger:'previous dislocation; persistent swelling; not confirmed cleared',recentSessions:sessions.slice(0,8).map(x=>({date:x.date,grade:x.grade,focus:x.focus,attempts:x.attempts,sent:x.sent,notes:String(x.notes||'').slice(0,400)}))};
+}
+function coachRender(){
+ const el=document.getElementById('coachMessages');if(!el)return;el.replaceChildren();
+ if(!coachHistory.length){const d=document.createElement('div');d.className='coach-bubble assistant';d.textContent='What felt difficult on your last climb? Describe the move, the holds, and what happened when you fell. I’ll help you identify one thing to try next.';el.append(d)}
+ coachHistory.forEach(m=>{const d=document.createElement('div');d.className='coach-bubble '+m.role;d.textContent=m.content;el.append(d)});el.scrollTop=el.scrollHeight;
+}
+function coachPrompt(t){document.getElementById('coachInput').value=t;document.getElementById('coachInput').focus()}
+function coachSaveEndpoint(){const v=document.getElementById('coachEndpoint').value.trim();if(v&&!/^https:\/\//i.test(v)){document.getElementById('coachStatus').textContent='Use an HTTPS endpoint.';return}save(COACH_ENDPOINT_KEY,v);document.getElementById('coachStatus').textContent=v?'Endpoint saved.':'Using built-in coach.'}
+function coachSelectPhoto(e){const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){document.getElementById('coachStatus').textContent='Select an image file.';return}if(f.size>5*1024*1024){document.getElementById('coachStatus').textContent='Choose a photo smaller than 5 MB.';return}const r=new FileReader();r.onload=()=>{coachImage=r.result;document.getElementById('coachPhotoLabel').textContent='Photo attached: '+f.name+' (sent only to a configured AI endpoint)'};r.readAsDataURL(f)}
+function coachOfflineReply(q){
+ const t=q.toLowerCase(),c=coachContext(),n=c.recentSessions.length;
+ const safety='Because your previously dislocated ring finger is still swollen, avoid maximal crimps, hangboard and campus-board loading until a hand specialist or sports-medicine clinician evaluates it. Stop if symptoms increase.';
+ if(/finger|crimp|swoll|pain|injur|hangboard|campus/.test(t))return safety+'\n\nFor now, focus on foot placement, hip position, and non-gripping core training. Does the finger hurt, feel stiff, or change after a session?';
+ if(/foot|feet|cutting|overhang|tension/.test(t))return 'Try this on easy, comfortable holds: position your hips beneath the next handhold, press through your toes, and keep your core engaged as you move. Film a side view and compare when your feet release. Avoid forcing difficult grips with the swollen finger.\n\nAre your feet cutting during the reach or when you catch the next hold?';
+ if(/v7|v8|project|crux|last move|send/.test(t))return 'For your next finger-safe project session: warm up progressively, isolate the move that stops you, test one beta change at a time, and rest 3–5 minutes between difficult attempts. Track the longest linked sequence, not only sends. '+safety+'\n\nWhich exact move is failing: the setup, the reach, or the catch?';
+ if(/progress|recent|session|plateau|improv/.test(t))return 'I can see '+n+' recent logged session(s). Track three signals: whether you can do more individual crux moves, link longer sections, and repeat moves with less effort. Your current baseline is V6 and close to V7. '+safety+'\n\nWhat is one move that felt easier this week?';
+ return 'Let’s break that down. On your next easy, finger-tolerable attempt, change just one variable: foot position, hip direction, or movement timing. Compare the result and note what changed. '+safety+'\n\nWhat grade and wall angle was it, and at what moment did you fall?';
+}
+async function coachSend(){
+ const input=document.getElementById('coachInput'),status=document.getElementById('coachStatus'),button=document.getElementById('coachSend');const q=input.value.trim();if(!q)return;
+ const endpoint=load(COACH_ENDPOINT_KEY,'');if(coachImage&&!endpoint){status.textContent='Photo analysis requires a connected AI endpoint. You can still describe the photo in text.';return}
+ coachHistory.push({role:'user',content:q});coachHistory=coachHistory.slice(-30);save(COACH_HISTORY_KEY,coachHistory);input.value='';coachRender();button.disabled=true;status.textContent=endpoint?'Asking your AI coach…':'Preparing coaching feedback…';
+ try{let reply;if(endpoint){const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),25000);try{const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:coachHistory.slice(-12),context:coachContext(),imageDataUrl:coachImage}),signal:controller.signal});if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();if(typeof data.reply!=='string'||!data.reply.trim())throw Error('Missing reply');reply=data.reply.slice(0,6000)}finally{clearTimeout(timeout)}}else reply=coachOfflineReply(q);
+ coachHistory.push({role:'assistant',content:reply});coachHistory=coachHistory.slice(-30);save(COACH_HISTORY_KEY,coachHistory);coachImage=null;document.getElementById('coachPhoto').value='';document.getElementById('coachPhotoLabel').textContent='';status.textContent=endpoint?'AI response received.':'Built-in coaching guidance (not generative AI).';coachRender();
+ }catch(e){status.textContent='Coach connection failed: '+e.message+'. Your question is saved; check your endpoint and try again.'}finally{button.disabled=false}
+}
+function coachClear(){if(!confirm('Clear your saved coaching conversation?'))return;coachHistory=[];save(COACH_HISTORY_KEY,coachHistory);coachRender();document.getElementById('coachStatus').textContent='Conversation cleared.'}
+document.getElementById('coachEndpoint').value=load(COACH_ENDPOINT_KEY,'');coachRender();
+
 /* ---------------- init ---------------- */
 autoResetDaily();
 renderAllChecklists();
@@ -1546,6 +1660,9 @@ if('serviceWorker' in navigator){
     navigator.serviceWorker.register('sw.js').catch(()=>{ /* offline caching unavailable, app still works */ });
   });
 }
+function openAlpineTimer(){document.getElementById('alpineTimerModal').hidden=false;document.getElementById('alpineTimerToggle').textContent='Pause'}
+function closeAlpineTimer(){document.getElementById('alpineTimerModal').hidden=true}
+function adjustAlpineTimer(n){if(!timerState)return;timerState.remaining=Math.max(1,timerState.remaining+n);timerState.total=Math.max(timerState.total,timerState.remaining);updateTimerUI()}
 </script>
 </body>
 </html>
