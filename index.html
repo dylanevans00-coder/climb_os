@@ -542,6 +542,10 @@ html,body{background:#0b1925!important} .wilderness{display:block!important;posi
 /* 4.2: viewport anchored tutorial sheet; override legacy centering transform */
 .diagram-panel.active{position:fixed!important;inset:auto 0 0 0!important;transform:none!important;margin:0 auto!important;width:100%!important;max-width:600px!important;box-sizing:border-box!important;height:auto!important;max-height:85vh!important;max-height:85dvh!important;overflow-y:auto!important;overscroll-behavior:contain;z-index:10000!important;padding:16px 20px calc(24px + env(safe-area-inset-bottom))!important;border-radius:24px 24px 0 0!important;box-shadow:0 0 0 100vmax #000b!important;text-align:left!important;background:#14232d!important;overflow-wrap:anywhere}
 #closeGuide{position:sticky;top:0;z-index:1;display:block;margin:0 0 12px auto!important;width:auto;min-height:44px;background:#22333b!important}#diagramSvgWrap .btn{display:block;width:100%;box-sizing:border-box;text-align:center;white-space:normal}#diagramPanel .cue{max-width:none;text-align:left}body.guide-open{overflow:hidden!important}body.guide-open .app{pointer-events:none}
+#view-coach [hidden]{display:none!important}
+#coachPanel label,#coachSettings label,.coach-compose>label{display:block;margin-top:12px}
+#coachSettings select,#cruxProfile{width:100%;background:var(--panel-alt);color:var(--chalk);border:1px solid var(--line);padding:10px;border-radius:8px;font:inherit}
+#coachSettings input[type=checkbox]{width:auto}
 </style>
 </head>
 <body>
@@ -809,15 +813,36 @@ html,body{background:#0b1925!important} .wilderness{display:block!important;posi
 <label for="motionFile">Choose video or photo</label><input id="motionFile" type="file" accept="video/*,image/*">
 <div style="position:relative;line-height:0;background:#111;border-radius:12px;overflow:hidden"><video id="motionVideo" playsinline controls style="width:100%"></video><img id="motionPhoto" alt="Selected photo" hidden style="width:100%"><canvas id="motionCanvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas></div>
 <label><input type="checkbox" id="motionOverlay" checked> Show pose overlay</label><label>Playback speed <select id="motionSpeed"><option value="1">Normal</option><option value="0.5">Half speed</option><option value="0.25">Quarter speed</option></select></label>
-<label><input type="checkbox" id="motionConsent"> Allow model download from external hosts. Media is processed locally; MediaPipe may send usage metrics.</label><div class="wall-actions"><button class="btn" id="motionRun" style="background:#500000;color:#fff">Analyze media</button><button class="btn secondary" id="motionCancel" disabled>Stop</button></div><p id="motionStatus" role="status" aria-live="polite">Choose existing footage to begin.</p><p id="motionReport"></p><div id="motionIntelligence" aria-live="polite"></div><div id="motionTimes" style="max-height:240px;overflow:auto;display:grid;gap:5px"></div><button class="btn secondary" id="motionSave" disabled>Export report</button></div>
+<label><input type="checkbox" id="motionConsent"> Allow model download from external hosts. Media is processed locally; MediaPipe may send usage metrics.</label><div class="wall-actions"><button class="btn" id="motionRun" style="background:#500000;color:#fff">Analyze media</button><button class="btn secondary" id="motionCancel" disabled>Stop</button></div><p id="motionStatus" role="status" aria-live="polite">Choose existing footage to begin.</p><p id="motionReport"></p><div id="motionIntelligence" aria-live="polite"></div><div id="motionTimes" style="max-height:240px;overflow:auto;display:grid;gap:5px"></div><button class="btn secondary" id="motionSave" disabled>Export report</button><p id="motionCoachStatus" class="coach-note" role="status"></p><button class="btn secondary" id="motionCoachJump">Open coaching conversation</button></div>
 
   <div class="coach-intro"><div class="coach-kicker">CRUX / COACH</div><h2>Get unstuck.</h2><p>Tell me what happened on the wall. We'll turn a frustrating attempt into a useful next step.</p></div>
-  <div class="card"><div class="row"><strong>December objective</strong><span class="grade-badge">V8</span></div><p class="fine-print" style="margin-top:9px">Baseline V6 · Close to V7 · Finger limitation · 4 sessions/week</p><p class="coach-note">Your previously dislocated ring finger is still swollen. Avoid maximal finger loading until a clinician evaluates it. Coaching is not a medical assessment.</p></div>
   <div class="coach-pills"><button onclick="coachPrompt('I keep cutting feet on overhangs. Help me diagnose why.')">Cutting feet</button><button onclick="coachPrompt('I am close to sending V7. Help me plan my next projecting session.')">V7 breakthrough</button><button onclick="coachPrompt('Analyze my recent sessions and suggest what to focus on next.')">Review progress</button><button onclick="coachPrompt('Help me improve without aggravating my swollen ring finger.')">Finger-safe plan</button></div>
   <div id="coachMessages" class="coach-messages" role="log" aria-live="polite"></div>
-<div class="card"><strong>Local AI coach</strong><p class="coach-note">Optional model download (potentially hundreds of MB). Requires WebGPU and sufficient memory. Motion data stays in this browser; model files are downloaded from external hosts.</p><label><input type="checkbox" id="cruxConsent"> Allow local model download</label><button class="btn secondary" id="cruxLoad">Load AI model</button><p id="cruxModelStatus" role="status">Not loaded — measurement review available.</p><p id="cruxAttachment">No motion report attached.</p><button class="btn secondary" id="cruxDetach">Detach report</button><button class="btn secondary" id="cruxReview">Review latest attempt</button></div>
-<div class="coach-compose"><label for="coachInput">Ask your climbing caddy</label><textarea id="coachInput" maxlength="2500" placeholder="What does my latest attempt show?"></textarea><div class="coach-actions"><button class="btn" id="coachSend" onclick="coachSend()">Send</button><button class="btn secondary" id="cruxSpeak">Read last reply</button><button class="btn secondary" id="cruxStop">Stop voice</button></div><div id="coachStatus" class="coach-status" role="status"></div></div>
-  <button class="btn secondary" style="margin-top:14px" onclick="coachClear()">Clear conversation</button>
+<div class="card" id="coachPanel">
+  <h3>Attempt review</h3><p id="cruxAttachment" class="coach-note"></p>
+  <div class="wall-actions"><button class="btn" id="cruxReview">Review latest attempt</button><button class="btn secondary" id="cruxDetach">Detach report</button></div>
+  <label for="cruxImport">Import a CRUX motion report (.json)</label><input type="file" accept=".json,application/json" id="cruxImport">
+  <p id="cruxImportStatus" role="status"></p>
+  <label><input type="checkbox" id="cruxAuto"> Review completed analyses and imports automatically</label>
+</div>
+<div class="coach-compose">
+  <label for="coachInput">Ask your climbing caddy</label><textarea id="coachInput" maxlength="2500" placeholder="What should I look for on the replay?"></textarea>
+  <div class="coach-actions"><button class="btn" id="coachSend">Send</button><button class="btn secondary" id="cruxSpeak">Read last reply</button><button class="btn secondary" id="cruxStop">Stop voice</button></div>
+  <label><input type="checkbox" id="cruxAutoSpeak"> Speak new replies</label><p id="cruxVoiceStatus" class="coach-note" role="status"></p>
+  <p id="coachStatus" class="coach-status" role="status"></p>
+</div>
+<details class="card coach-setting" id="coachSettings"><summary>Coach settings</summary>
+  <label for="cruxMode">Coach</label><select id="cruxMode"><option value="gemini">Gemini via my Worker</option><option value="local">On-device coach</option></select>
+  <div id="cruxCloud"><p class="coach-note">Gemini receives your question, recent chat, climbing profile, up to eight session logs and the attached measurement summary. Video and raw landmarks stay on your device.</p>
+    <label for="coachAccess">Worker access token</label><input id="coachAccess" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="COACH_ACCESS_TOKEN">
+    <button class="btn secondary" id="cruxConnect">Connect Worker</button><button class="btn secondary" id="cruxForget">Forget token</button><p id="cruxConnection" class="coach-note" role="status"></p>
+  </div>
+  <div id="cruxLocal" hidden><p class="coach-note">Measurement review works locally. For on-device chat, download the optional language model on a WebGPU-capable device.</p>
+    <label><input type="checkbox" id="cruxConsent"> Allow the large model download</label><button class="btn secondary" id="cruxLoad">Load local AI model</button><p id="cruxModelStatus" role="status"></p></div>
+  <label for="cruxProfile">Climbing profile and goals</label><textarea id="cruxProfile" rows="4" maxlength="1000"></textarea>
+  <button class="btn secondary" id="cruxProfileSave">Save profile</button><p id="cruxProfileStatus" role="status"></p>
+</details>
+<button class="btn secondary" style="margin-top:14px" id="coachClear">Clear conversation</button>
 </section>
 <section class="view" id="view-explore"><div class="exp-heading"><span>OUTDOOR ATLAS</span><h2>Explore climbing areas</h2></div><div class="card"><p>Browse established climbing directories with a qualified guide or experienced adult. Check access rules and local conditions.</p><p><a href="https://www.mountainproject.com/" target="_blank" rel="noopener">Mountain Project ↗</a></p><p><a href="https://www.thecrag.com/" target="_blank" rel="noopener">theCrag ↗</a></p></div><button class="btn secondary" onclick="goTo('dashboard')">Back to basecamp</button></section><section class="view" id="view-boards"><div class="exp-heading"><span>BOARD STUDIO</span><h2>Board resources</h2></div><div class="card"><p>Design and save photo-based problems in Route Lab. Native board imports are not yet supported.</p><button class="btn" onclick="goTo('spraywall')">Open Route Lab</button><p><a href="https://www.moonboard.com/" target="_blank" rel="noopener">MoonBoard ↗</a></p><p><a href="https://www.kilterboard.com/" target="_blank" rel="noopener">Kilter Board ↗</a></p></div><button class="btn secondary" onclick="goTo('dashboard')">Back to basecamp</button></section></main>
 
@@ -1565,51 +1590,21 @@ initDrafts();renderGym();
 
 
 /* ---------------- coaching ---------------- */
-const COACH_HISTORY_KEY='climbos_coach_history_v1';
-const COACH_ENDPOINT_KEY='climbos_coach_endpoint_v1';
-let coachHistory=load(COACH_HISTORY_KEY,[]).filter(x=>x&&['user','assistant'].includes(x.role)&&typeof x.content==='string').slice(-30);
-let coachImage=null;
-function coachContext(){
- const sessions=load(KEY_SESSIONS,[]);
- return {goal:'V8 by Dec 31 2026',consistentGrade:'V6',projectStatus:'close to V7',weeklySessions:4,limiter:'fingers',finger:'previous dislocation; persistent swelling; not confirmed cleared',recentSessions:sessions.slice(0,8).map(x=>({date:x.date,grade:x.grade,focus:x.focus,attempts:x.attempts,sent:x.sent,notes:String(x.notes||'').slice(0,400)}))};
+function coachPrompt(text) {
+  const input = document.getElementById('coachInput');
+  input.value = text;
+  input.focus();
 }
-function coachRender(){
- const el=document.getElementById('coachMessages');if(!el)return;el.replaceChildren();
- if(!coachHistory.length){const d=document.createElement('div');d.className='coach-bubble assistant';d.textContent='What felt difficult on your last climb? Describe the move, the holds, and what happened when you fell. I’ll help you identify one thing to try next.';el.append(d)}
- coachHistory.forEach(m=>{const d=document.createElement('div');d.className='coach-bubble '+m.role;d.textContent=m.content;el.append(d)});el.scrollTop=el.scrollHeight;
+function coachSessionContext() {
+  const sessions = load(KEY_SESSIONS, []);
+  return {
+    injuryFlag: load(KEY_INJURY, false) === true,
+    recentSessions: (Array.isArray(sessions) ? sessions : []).filter(Boolean).slice(0,8).map(s => ({
+      date: s.date, grade: s.grade, focus: s.focus, attempts: s.attempts, sent: s.sent,
+      notes: String(s.notes || '').slice(0,400)
+    }))
+  };
 }
-function coachPrompt(t){document.getElementById('coachInput').value=t;document.getElementById('coachInput').focus()}
-function coachSaveEndpoint(){const v=document.getElementById('coachEndpoint').value.trim();if(v&&!/^https:\/\//i.test(v)){document.getElementById('coachStatus').textContent='Use an HTTPS endpoint.';return}save(COACH_ENDPOINT_KEY,v);sessionStorage.setItem("climbos-coach-access",document.getElementById("coachAccess").value.trim());document.getElementById('coachStatus').textContent=v?'Endpoint saved.':'Using built-in coach.'}
-function coachSelectPhoto(e){const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){document.getElementById('coachStatus').textContent='Select an image file.';return}if(f.size>5*1024*1024){document.getElementById('coachStatus').textContent='Choose a photo smaller than 5 MB.';return}const r=new FileReader();r.onload=()=>{coachImage=r.result;document.getElementById('coachPhotoLabel').textContent='Photo attached: '+f.name+' (attach manually in ChatGPT when using the bridge)'};r.readAsDataURL(f)}
-function coachOfflineReply(q){
- const t=q.toLowerCase(),c=coachContext(),n=c.recentSessions.length;
- const safety='Because your previously dislocated ring finger is still swollen, avoid maximal crimps, hangboard and campus-board loading until a hand specialist or sports-medicine clinician evaluates it. Stop if symptoms increase.';
- if(/finger|crimp|swoll|pain|injur|hangboard|campus/.test(t))return safety+'\n\nFor now, focus on foot placement, hip position, and non-gripping core training. Does the finger hurt, feel stiff, or change after a session?';
- if(/foot|feet|cutting|overhang|tension/.test(t))return 'Try this on easy, comfortable holds: position your hips beneath the next handhold, press through your toes, and keep your core engaged as you move. Film a side view and compare when your feet release. Avoid forcing difficult grips with the swollen finger.\n\nAre your feet cutting during the reach or when you catch the next hold?';
- if(/v7|v8|project|crux|last move|send/.test(t))return 'For your next finger-safe project session: warm up progressively, isolate the move that stops you, test one beta change at a time, and rest 3–5 minutes between difficult attempts. Track the longest linked sequence, not only sends. '+safety+'\n\nWhich exact move is failing: the setup, the reach, or the catch?';
- if(/progress|recent|session|plateau|improv/.test(t))return 'I can see '+n+' recent logged session(s). Track three signals: whether you can do more individual crux moves, link longer sections, and repeat moves with less effort. Your current baseline is V6 and close to V7. '+safety+'\n\nWhat is one move that felt easier this week?';
- return 'Let’s break that down. On your next easy, finger-tolerable attempt, change just one variable: foot position, hip direction, or movement timing. Compare the result and note what changed. '+safety+'\n\nWhat grade and wall angle was it, and at what moment did you fall?';
-}
-async function coachSend(){
- const input=document.getElementById('coachInput'), status=document.getElementById('coachStatus'), button=document.getElementById('coachSend');const q=input.value.trim();if(!q||button.disabled)return;
- coachHistory.push({role:'user',content:q});input.value='';button.disabled=true;coachRender();status.textContent='Reviewing…';
- try{const reply=await window.cruxCoach.answer(q,coachHistory.slice(-8),text=>{status.textContent=text});coachHistory.push({role:'assistant',content:reply});status.textContent=window.cruxCoach.ready()?'Local AI response — verify observations against footage.':'Measurement review (rule-based, not generative AI).';}catch(e){status.textContent='Coach unavailable: '+e.message;}finally{coachHistory=coachHistory.slice(-30);save(COACH_HISTORY_KEY,coachHistory);coachRender();button.disabled=false;}
-}
-function bridgePrepare(){
- const q=document.getElementById('coachInput').value.trim();
- const c=coachContext();const sessions=c.recentSessions;delete c.recentSessions;
- const parts=['Act as a safety-conscious climbing coach. Give practical, age-appropriate feedback, prioritize recovery, avoid difficult or painful loading when injured, and recommend qualified medical evaluation for persistent swelling, weakness or shaking. Do not diagnose or encourage risky climbing. Ask clarifying questions if needed.', 'Question: '+(q||'Help me review my climbing and choose safe next steps.')];
- if(document.getElementById('bridgeProfile').checked)parts.push('Profile: '+JSON.stringify(c));
- if(document.getElementById('bridgeSessions').checked)parts.push('Recent sessions: '+JSON.stringify(sessions));
- if(document.getElementById('bridgeHistory').checked)parts.push('Conversation: '+JSON.stringify(coachHistory.slice(-12)));
- if(coachImage)parts.push('I may attach a climbing photo separately. Do not assume it is attached.');
- const t=document.getElementById('bridgeText');t.value=parts.join('\n\n');t.hidden=false;document.getElementById('bridgeActions').hidden=false;document.getElementById('bridgeStatus').textContent='Review and edit the prompt before copying. Credentials and photo data are not included.';
-}
-async function bridgeCopy(){const t=document.getElementById('bridgeText');try{await navigator.clipboard.writeText(t.value);document.getElementById('bridgeStatus').textContent='Copied. Open ChatGPT and paste.'}catch(e){t.focus();t.select();document.getElementById('bridgeStatus').textContent='Select and copy the prompt manually.'}}
-function bridgeImport(){const t=document.getElementById('bridgeReply');const reply=t.value.trim();if(!reply)return;const q=document.getElementById('coachInput').value.trim();if(q)coachHistory.push({role:'user',content:q});coachHistory.push({role:'assistant',content:'Imported coaching reply:\n'+reply.slice(0,12000)});coachHistory=coachHistory.slice(-30);save(COACH_HISTORY_KEY,coachHistory);coachRender();t.value='';document.getElementById('coachInput').value='';document.getElementById('bridgeStatus').textContent='Reply saved locally.';}
-
-function coachClear(){if(!confirm('Clear your saved coaching conversation?'))return;coachHistory=[];save(COACH_HISTORY_KEY,coachHistory);coachRender();document.getElementById('coachStatus').textContent='Conversation cleared.'}
-coachRender();
 
 /* ---------------- init ---------------- */
 autoResetDaily();
@@ -1619,7 +1614,7 @@ applyInjuryFlagUI();
 
 if('serviceWorker' in navigator){
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=expedition40', {updateViaCache:'none'}).catch(()=>{ /* offline caching unavailable, app still works */ });
+    navigator.serviceWorker.register('sw.js?v=crux71', {updateViaCache:'none'}).catch(()=>{ /* offline caching unavailable, app still works */ });
   });
 }
 function openAlpineTimer(){document.getElementById('alpineTimerModal').hidden=false;document.getElementById('alpineTimerToggle').textContent='Pause'}

@@ -1,3 +1,79 @@
-CRUX 7.0 — independent Texas A&M student project
-Replace index.html, motion.js, intelligence.js, sw.js, manifest.json and add crux-coach.js in the existing repository root. Keep existing icons and backend. Keep the same URL and browser storage to preserve history. Existing home screen label may require reinstalling the shortcut; back up data first.
-Analyze a clip, open Coach, and choose Review latest attempt. Without a model, this is rule-based measurement review. For generative chat, accept the optional model download and select Load AI model. WebGPU and sufficient memory are required. The model runtime and iPhone compatibility have not been tested. No cloud AI integration is enabled. Do not upload secrets.
+CRUX 7.1 · Gemini coaching
+
+Deploy to your existing climb_os repo and climb-os Worker
+
+1. Unzip this update. Merge its contents into the root of your existing
+   climb_os repository, beside your current index.html. The backend folder
+   goes in that same root. Keep your current icons, images, and other project
+   files. Commit the changes to the branch used by GitHub Pages and your
+   Cloudflare Git integration.
+
+2. In Cloudflare, open Workers & Pages → climb-os → Settings → Variables and
+   Secrets. Add the secret GEMINI_API_KEY and paste your Google AI Studio key.
+   Keep the existing COACH_ACCESS_TOKEN. If you need to create one, use a long
+   random value and keep a copy for your iPhone. Set both in the production
+   environment. The app asks only for the Worker access token.
+
+3. Deploy the updated backend/worker.js to that same Worker. If your Worker
+   already deploys from GitHub, check that its root directory is backend, its
+   deploy command is npx wrangler deploy, and the latest commit deployed.
+   The included wrangler.jsonc targets climb-os.
+
+   If you deploy from a terminal instead, open the extracted backend folder
+   in a terminal with Node.js and npm installed, then run:
+
+     npm install
+     npx wrangler login
+     npm run deploy
+
+   The default model is gemini-3.5-flash-lite. To use another text model
+   available to your AI Studio project, set GEMINI_MODEL as a Worker
+   environment variable to its exact model ID and deploy the change.
+
+4. On your iPhone, reopen your existing CRUX app or open
+   https://dylanevans00-coder.github.io/climb_os/ in Safari. Use the same
+   installation to keep your existing logs. If the old Coach screen still
+   appears, close and reopen it after Pages finishes deploying. The new
+   screen has “Coach settings” and “Import a CRUX motion report (.json).”
+
+5. Open Coach → Coach settings → Gemini via my Worker. Enter the value of
+   COACH_ACCESS_TOKEN and tap Connect Worker. This checks the Worker token
+   and whether the Gemini secret exists. Send a short question to verify
+   Google's key, model access and quota. The token is kept for this browser
+   session. A new session can ask you to enter it again.
+
+Review a climb
+
+• Adjust your climbing profile in Coach settings and tap Save profile.
+  Gemini uses the current profile, injury flag, eight recent session logs,
+  up to six earlier exchanges and the currently attached measurement summary.
+  Raw video and landmark arrays are processed on the phone.
+• In Motion Lab, choose a clip, allow the MediaPipe download and tap Analyze
+  media. CRUX samples up to the first 60 seconds at four frames per second.
+  A completed analysis attaches its measurements and requests a review.
+  Tap Open coaching conversation to read it, then ask a follow-up such as
+  “What should I look for at that timestamp on my next replay?”
+• To review an earlier attempt, choose Import a CRUX motion report (.json).
+  This accepts both original CRUX 7 exports and new exports. Older reports
+  omit frame dimensions and whether the run stopped early, so camera-scaled
+  hip cues are omitted. One-frame legacy reports are treated as single frames.
+• To choose when Gemini runs, turn off automatic review. Stopped or failed
+  analyses with usable samples always wait for Review latest attempt.
+  A report stays attached until you detach it, change media, or reload.
+  Export a report before closing the app if you want to reattach it later.
+• Tap Speak new replies to hear a short confirmation and enable automatic
+  speech. Read last reply starts playback directly from a tap. Use it if
+  Safari stays silent after an automatic review. Stop voice interrupts it.
+
+If a request fails
+
+• Worker token did not match — re-enter the production COACH_ACCESS_TOKEN.
+• Older backend — confirm backend/worker.js deployed to climb-os, then retry.
+• Add GEMINI_API_KEY — configure the secret in the Worker's live environment.
+• Gemini rejected the request — check AI Studio key restrictions and model
+  access. Quota errors appear separately in CRUX. Retry with Send or Review
+  latest attempt. Failed turns are excluded from conversation history.
+• Cannot reach Worker — check internet access and the Pages URL above.
+  Opening index.html directly uses a different origin.
+• On-device coach remains available in Coach settings for local measurement
+  review. The optional on-device language model requires WebGPU.
