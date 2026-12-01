@@ -1,5 +1,3 @@
-Climb OS 4.2 — authenticated coach connection
-Replace index.html and sw.js in the existing repository. Do not upload credentials.
-In Coach > Connect a real AI coach, enter the HTTPS URL of a compatible, eligible backend and its personal access token. The token is kept in session storage, not in the repository; reenter it when needed.
-Backend contract: POST JSON {messages, context, imageDataUrl}; return JSON {reply: string}. Accept Authorization: Bearer <personal access token>. Validate token server-side, restrict CORS to your GitHub Pages origin, support OPTIONS, limit requests and body sizes, and keep provider credentials server-side. Use an age-appropriate coaching policy, avoid intensive finger loading with unresolved swelling, and avoid medical diagnosis. Do not log photos or health context unnecessarily.
-No provider or backend is included or activated. Offline coach remains available by clearing endpoint.
+CRUX 7.0 — independent Texas A&M student project
+Replace index.html, motion.js, intelligence.js, sw.js, manifest.json and add crux-coach.js in the existing repository root. Keep existing icons and backend. Keep the same URL and browser storage to preserve history. Existing home screen label may require reinstalling the shortcut; back up data first.
+Analyze a clip, open Coach, and choose Review latest attempt. Without a model, this is rule-based measurement review. For generative chat, accept the optional model download and select Load AI model. WebGPU and sufficient memory are required. The model runtime and iPhone compatibility have not been tested. No cloud AI integration is enabled. Do not upload secrets.
