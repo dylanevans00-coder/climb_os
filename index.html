@@ -546,6 +546,19 @@ html,body{background:#0b1925!important} .wilderness{display:block!important;posi
 #coachPanel label,#coachSettings label,.coach-compose>label{display:block;margin-top:12px}
 #coachSettings select,#cruxProfile{width:100%;background:var(--panel-alt);color:var(--chalk);border:1px solid var(--line);padding:10px;border-radius:8px;font:inherit}
 #coachSettings input[type=checkbox]{width:auto}
+nav.tabs .row{grid-template-columns:repeat(3,minmax(0,1fr))}
+.simple-hero{min-height:136px!important;display:flex;flex-direction:column;justify-content:end;align-items:start;gap:16px}
+.simple-hero h2{color:white;margin:0;font-size:1.8rem}
+.home-shortcuts{margin:12px 0}
+.simple-fold{padding:12px 14px;margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.simple-fold>summary{cursor:pointer;padding:4px 0;font-weight:650}
+.simple-fold[open]>summary{margin-bottom:12px}
+.simple-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.simple-tools .btn{margin:0;min-width:0}
+#view-coach .coach-messages{min-height:64px;max-height:40vh}
+#view-coach .coach-messages:empty{display:none}
+#cruxPair{border-color:var(--accent)}
+#view-coach p:empty{display:none}
 </style>
 </head>
 <body>
@@ -554,7 +567,7 @@ html,body{background:#0b1925!important} .wilderness{display:block!important;posi
 
   <header class="top topo">
     <div class="wordmark"><img class="brand-hold" src="icon-180.png?v=41" alt=""><h1>CRUX<span class="dot">.</span></h1></div>
-    <p>CADDY / 7.0</p>
+    <p>7.2</p>
   </header>
 
   <div class="timer-bar" id="timerBar">
@@ -577,10 +590,8 @@ html,body{background:#0b1925!important} .wilderness{display:block!important;posi
     <!-- ============ DASHBOARD ============ -->
     <section class="view active" id="view-dashboard">
 
-<div class="exp-hero"><div class="exp-kicker">FIELD NOTES / 001 <span>CLIMB • EXPLORE • LEARN</span></div><div class="exp-title">Beyond<br>the <em>wall.</em></div><p>Every ascent starts somewhere.</p><button class="exp-primary" onclick="goTo('warmup')">Prepare for your session ↗</button><div class="exp-coordinate">ALPINE FIELD SERIES / 01</div></div>
-<div class="exp-heading"><span>01 / SESSION TOOLS</span><h2>Ready when you are.</h2></div>
-<div class="exp-grid"><button class="exp-tile orange" onclick="goTo('gym');renderGym()"><small>01 / LIVE SESSION</small><strong>At the gym ↗</strong><span>Attempts, sends & rest</span></button><button class="exp-tile ice" onclick="startTimer(180,'Rest',null,null)"><small>02 / RECOVER</small><strong>03:00</strong><span>Start rest timer</span></button><button class="exp-tile" onclick="goTo('spraywall')"><small>03 / ROUTE LAB</small><strong>Build a climb ↗</strong><span>Import a wall photo</span></button><button class="exp-tile" onclick="goTo('coach')"><small>04 / COACH</small><strong>Get unstuck ↗</strong><span>Talk through your beta</span></button><button class="exp-tile" onclick="goTo('cooldown')"><small>05 / RESET</small><strong>Cooldown ↗</strong><span>Guided mobility</span></button><button class="exp-tile" onclick="goTo('journal')"><small>06 / FIELD NOTES</small><strong>Journal ↗</strong><span>Photos & memories</span></button></div>
-<div class="mobile-links"><button class="btn secondary" onclick="goTo('log')">Log session</button><button class="btn secondary" onclick="goTo('progress')">View progress</button></div><div class="exp-heading"><span>02 / THE OBJECTIVE</span><h2>Your ascent.</h2></div>
+<div class="exp-hero simple-hero"><h2>Today’s climb</h2><button class="exp-primary" onclick="goTo('gym')">Start climbing</button></div>
+<div class="wall-actions home-shortcuts"><button class="btn secondary" onclick="goTo('warmup')">Warm up</button><button class="btn secondary" onclick="goTo('log')">Log session</button></div>
       <div class="flag-banner" id="flagBanner">
         <div class="t">Finger status requires assessment</div>
         <div class="d">Hard finger loading isn't recommended while your flagged issue remains unresolved. Clear the flag on the Injury card once it's checked out.</div>
@@ -597,6 +608,7 @@ html,body{background:#0b1925!important} .wilderness{display:block!important;posi
         </div>
       </div>
 
+<details class="simple-fold"><summary>My progress</summary>
       <div class="stat-row">
         <div class="stat"><div class="n" id="statSends">0</div><div class="l">Total sends</div></div>
         <div class="stat"><div class="n" id="statSessions">0</div><div class="l">Total sessions</div></div>
@@ -617,7 +629,8 @@ html,body{background:#0b1925!important} .wilderness{display:block!important;posi
         <div id="recentList"><div class="empty">No sessions yet — log your first one.</div></div>
       </div>
 
-<div class="exp-heading"><span>03 / DISCOVERY</span><h2>Beyond the gym.</h2></div><div class="exp-grid"><button class="exp-tile ice" onclick="goTo('explore')"><small>OUTDOOR ATLAS</small><strong>Explore ↗</strong><span>Climbing area directories</span></button><button class="exp-tile" onclick="goTo('boards')"><small>BOARD STUDIO</small><strong>Boards ↗</strong><span>Official board resources</span></button></div><button class="btn" onclick="goTo('log')">+ Log today's session</button>
+</details>
+<details class="simple-fold"><summary>More tools</summary><div class="simple-tools"><button class="btn secondary" onclick="goTo('progress')">Progress</button><button class="btn secondary" onclick="goTo('journal')">Journal</button><button class="btn secondary" onclick="goTo('spraywall')">Build a route</button><button class="btn secondary" onclick="goTo('cooldown')">Cool down</button><button class="btn secondary" onclick="goTo('explore')">Outdoor areas</button><button class="btn secondary" onclick="goTo('boards')">Boards</button><button class="btn secondary" onclick="startTimer(180,'Rest',null,null)">Rest timer</button></div><div class="card backup-card"><h3>Backup</h3><p class="fine-print">Save or restore your logs, photos and routes.</p><div class="wall-actions"><button class="btn secondary" onclick="exportBackup()">Download backup</button><button class="btn secondary" onclick="document.getElementById('backup-file').click()">Restore backup</button></div><input hidden id="backup-file" type="file" accept="application/json,.json" onchange="restoreBackup(event)"><p id="data-status" role="status" aria-live="polite"></p><p id="draft-status" role="status" class="fine-print"></p></div></details>
     </section>
 
     <!-- ============ WARMUP ============ -->
@@ -804,67 +817,50 @@ html,body{background:#0b1925!important} .wilderness{display:block!important;posi
       </div>
     </section>
 
-<section class="view" id="view-gym"><h2>At the gym</h2><p class="fine-print">One problem at a time. Rest whenever you need.</p><div class="card"><label for="gym-name">Problem / project</label><input id="gym-name" placeholder="Name or wall color" oninput="updateGym()"><label for="gym-grade">Grade</label><select id="gym-grade" onchange="updateGym()"><option>V0</option><option>V1</option><option>V2</option><option>V3</option><option>V4</option><option>V5</option><option>V6</option><option>V7</option><option>V8</option><option>V9</option><option>V10</option></select><p id="gym-count" class="gym-count" role="status"></p><div class="quick-tiles"><button class="btn gym-big" onclick="gymAttempt()">+ Attempt</button><button class="btn gym-big secondary" onclick="gymSend()" id="gym-send">Sent it</button></div><button class="btn secondary" onclick="gymUndo()">Undo attempt</button><button class="btn secondary gym-rest" onclick="gymRest()" id="gym-rest">Start rest</button><p id="rest-clock" class="gym-count" aria-label="Elapsed rest time">00:00</p><label for="gym-note">What clicked? What will you try next?</label><textarea id="gym-note" oninput="updateGym()"></textarea><button class="btn" onclick="saveGym()">Save problem</button><p id="gym-status" role="status"></p></div><button class="btn secondary" onclick="goTo('dashboard')">Back to home</button></section>
-<div class="card backup-card"><h3>Your data, kept close.</h3><p class="fine-print">Download a backup with logs, journal, wall photos, route drawings, and drafts. Keep it somewhere safe before switching phones.</p><div class="wall-actions"><button class="btn secondary" onclick="exportBackup()">Download backup</button><button class="btn secondary" onclick="document.getElementById('backup-file').click()">Restore backup</button></div><input hidden id="backup-file" type="file" accept="application/json,.json" onchange="restoreBackup(event)"><p id="data-status" role="status" aria-live="polite"></p><p id="draft-status" role="status" class="fine-print"></p></div>
+<section class="view" id="view-gym"><h2>Climb</h2><div class="card"><label for="gym-name">Problem / project</label><input id="gym-name" placeholder="Name or wall color" oninput="updateGym()"><label for="gym-grade">Grade</label><select id="gym-grade" onchange="updateGym()"><option>V0</option><option>V1</option><option>V2</option><option>V3</option><option>V4</option><option>V5</option><option>V6</option><option>V7</option><option>V8</option><option>V9</option><option>V10</option></select><p id="gym-count" class="gym-count" role="status"></p><div class="quick-tiles"><button class="btn gym-big" onclick="gymAttempt()">+ Attempt</button><button class="btn gym-big secondary" onclick="gymSend()" id="gym-send">Sent it</button></div><button class="btn secondary" onclick="gymUndo()">Undo attempt</button><button class="btn secondary gym-rest" onclick="gymRest()" id="gym-rest">Start rest</button><p id="rest-clock" class="gym-count" aria-label="Elapsed rest time">00:00</p><details class="simple-fold"><summary>Notes</summary><label for="gym-note">What will you try next?</label><textarea id="gym-note" oninput="updateGym()"></textarea></details><button class="btn" onclick="saveGym()">Save problem</button><p id="gym-status" role="status"></p></div></section>
 
-<section class="view" id="view-caddy"><div class="coach-intro" style="border-top:4px solid #a44949"><div class="coach-kicker">CRUX / AGGIE EDITION</div><h2>Your climbing caddy.</h2><p>Review movement, organize projects and keep recovery in view.</p></div><div class="card"><h3>Motion intelligence</h3><p>Import footage for pose-derived review cues and angle timelines.</p><button class="btn" onclick="goTo('coach')">Open Motion Lab</button></div><div class="exp-grid"><button class="exp-tile" onclick="goTo('spraywall')"><small>PROJECTS</small><strong>Route library</strong><span>Saved spray wall climbs</span></button><button class="exp-tile" onclick="goTo('progress')"><small>REVIEW</small><strong>Progress</strong><span>Session history</span></button><button class="exp-tile" onclick="goTo('gym');renderGym()"><small>SESSION</small><strong>Gym tools</strong><span>Log attempts and rest</span></button><button class="exp-tile" onclick="goTo('journal')"><small>NOTES</small><strong>Journal</strong><span>Reflect on sessions</span></button></div><div class="card"><h3>Recovery first</h3><p>Persistent swelling or unusual weakness deserves evaluation before hard climbing. Review existing footage while recovering.</p></div><p class="fine-print">Independent Texas A&amp;M student hackathon project · Gig ’em!</p></section><section class="view" id="view-coach">
-<div class="card" id="motionLab" style="border-top:4px solid #a44949;margin-bottom:16px">
-<div class="coach-kicker" style="color:#e5b5b5">AGGIE EDITION / MOTION LAB</div><h2>Movement review</h2><p>Built at a hackathon · Independent Texas A&amp;M student project · Gig ’em!</p><p class="fine-print">Review existing footage with a coach or experienced adult. Pose estimates cannot establish safe technique or diagnose injuries. Video analysis samples the first 60 seconds.</p>
+
+<section class="view" id="view-coach">
+<h2>Coach</h2>
+<div id="cruxPair" class="card"><label for="phonePass"><strong>Connect this phone</strong></label>
+<p class="coach-note">Choose your private CRUX phone pass once. We'll remember this device.</p>
+<input type="file" id="phonePass" accept=".txt,text/plain"><p id="cruxConnection" role="status"></p></div>
+<details class="simple-fold" id="motionLab"><summary>Review a clip</summary>
+<p class="coach-note">Check up to 60 seconds of climbing.</p>
 <label for="motionFile">Choose video or photo</label><input id="motionFile" type="file" accept="video/*,image/*">
 <div style="position:relative;line-height:0;background:#111;border-radius:12px;overflow:hidden"><video id="motionVideo" playsinline controls style="width:100%"></video><img id="motionPhoto" alt="Selected photo" hidden style="width:100%"><canvas id="motionCanvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas></div>
-<label><input type="checkbox" id="motionOverlay" checked> Show pose overlay</label><label>Playback speed <select id="motionSpeed"><option value="1">Normal</option><option value="0.5">Half speed</option><option value="0.25">Quarter speed</option></select></label>
-<label><input type="checkbox" id="motionConsent"> Allow model download from external hosts. Media is processed locally; MediaPipe may send usage metrics.</label><div class="wall-actions"><button class="btn" id="motionRun" style="background:#500000;color:#fff">Analyze media</button><button class="btn secondary" id="motionCancel" disabled>Stop</button></div><p id="motionStatus" role="status" aria-live="polite">Choose existing footage to begin.</p><p id="motionReport"></p><div id="motionIntelligence" aria-live="polite"></div><div id="motionTimes" style="max-height:240px;overflow:auto;display:grid;gap:5px"></div><button class="btn secondary" id="motionSave" disabled>Export report</button><p id="motionCoachStatus" class="coach-note" role="status"></p><button class="btn secondary" id="motionCoachJump">Open coaching conversation</button></div>
-
-  <div class="coach-intro"><div class="coach-kicker">CRUX / COACH</div><h2>Get unstuck.</h2><p>Tell me what happened on the wall. We'll turn a frustrating attempt into a useful next step.</p></div>
-  <div class="coach-pills"><button onclick="coachPrompt('I keep cutting feet on overhangs. Help me diagnose why.')">Cutting feet</button><button onclick="coachPrompt('I am close to sending V7. Help me plan my next projecting session.')">V7 breakthrough</button><button onclick="coachPrompt('Analyze my recent sessions and suggest what to focus on next.')">Review progress</button><button onclick="coachPrompt('Help me improve without aggravating my swollen ring finger.')">Finger-safe plan</button></div>
+<details class="simple-fold"><summary>Playback options</summary><label><input type="checkbox" id="motionOverlay" checked> Show pose overlay</label><label>Playback speed <select id="motionSpeed"><option value="1">Normal</option><option value="0.5">Half speed</option><option value="0.25">Quarter speed</option></select></label></details>
+<p class="coach-note">Analyze downloads the pose model and processes your clip on this device. With Gemini on, the coach receives a summary. MediaPipe may send usage metrics.</p><div class="wall-actions"><button class="btn" id="motionRun" style="background:#500000;color:#fff">Analyze</button><button class="btn secondary" id="motionCancel" disabled>Stop</button></div><p id="motionStatus" role="status" aria-live="polite"></p><p id="motionCoachStatus" class="coach-note" role="status"></p><button class="btn secondary" id="motionCoachJump">Go to chat</button><details class="simple-fold"><summary>Measurements</summary><p id="motionReport"></p><div id="motionIntelligence" aria-live="polite"></div><div id="motionTimes" style="max-height:240px;overflow:auto;display:grid;gap:5px"></div><button class="btn secondary" id="motionSave" disabled>Export report</button></details></details>
   <div id="coachMessages" class="coach-messages" role="log" aria-live="polite"></div>
-<div class="card" id="coachPanel">
-  <h3>Attempt review</h3><p id="cruxAttachment" class="coach-note"></p>
+<div class="coach-compose">
+  <label for="coachInput">Your question</label><textarea id="coachInput" maxlength="2500" placeholder="Ask about your climb…"></textarea>
+  <div class="coach-actions"><button class="btn" id="coachSend">Send</button><button class="btn secondary" id="cruxSpeak">Listen</button><button class="btn secondary" id="cruxStop">Stop</button></div>
+  <label><input type="checkbox" id="cruxAutoSpeak"> Read replies aloud</label><p id="cruxVoiceStatus" class="coach-note" role="status"></p>
+  <p id="coachStatus" class="coach-status" role="status"></p>
+</div>
+<details class="simple-fold" id="coachPanel"><summary>Motion report</summary>
+<p id="cruxAttachment" class="coach-note"></p>
   <div class="wall-actions"><button class="btn" id="cruxReview">Review latest attempt</button><button class="btn secondary" id="cruxDetach">Detach report</button></div>
   <label for="cruxImport">Import a CRUX motion report (.json)</label><input type="file" accept=".json,application/json" id="cruxImport">
   <p id="cruxImportStatus" role="status"></p>
   <label><input type="checkbox" id="cruxAuto"> Review completed analyses and imports automatically</label>
-</div>
-<div class="coach-compose">
-  <label for="coachInput">Ask your climbing caddy</label><textarea id="coachInput" maxlength="2500" placeholder="What should I look for on the replay?"></textarea>
-  <div class="coach-actions"><button class="btn" id="coachSend">Send</button><button class="btn secondary" id="cruxSpeak">Read last reply</button><button class="btn secondary" id="cruxStop">Stop voice</button></div>
-  <label><input type="checkbox" id="cruxAutoSpeak"> Speak new replies</label><p id="cruxVoiceStatus" class="coach-note" role="status"></p>
-  <p id="coachStatus" class="coach-status" role="status"></p>
-</div>
+</details>
 <details class="card coach-setting" id="coachSettings"><summary>Coach settings</summary>
-  <label for="cruxMode">Coach</label><select id="cruxMode"><option value="gemini">Gemini via my Worker</option><option value="local">On-device coach</option></select>
-  <div id="cruxCloud"><p class="coach-note">Gemini receives your question, recent chat, climbing profile, up to eight session logs and the attached measurement summary. Video and raw landmarks stay on your device.</p>
-    <label for="coachAccess">Worker access token</label><input id="coachAccess" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="COACH_ACCESS_TOKEN">
-    <button class="btn secondary" id="cruxConnect">Connect Worker</button><button class="btn secondary" id="cruxForget">Forget token</button><p id="cruxConnection" class="coach-note" role="status"></p>
-  </div>
+  <label for="cruxMode">Coach</label><select id="cruxMode"><option value="gemini">Gemini</option><option value="local">On-device coach</option></select>
+  <div id="cruxCloud"><p class="coach-note">Gemini uses your chat, profile, recent logs and attached measurements. Your footage stays on this device.</p><button class="btn secondary" id="cruxForget">Disconnect phone</button></div>
   <div id="cruxLocal" hidden><p class="coach-note">Measurement review works locally. For on-device chat, download the optional language model on a WebGPU-capable device.</p>
     <label><input type="checkbox" id="cruxConsent"> Allow the large model download</label><button class="btn secondary" id="cruxLoad">Load local AI model</button><p id="cruxModelStatus" role="status"></p></div>
   <label for="cruxProfile">Climbing profile and goals</label><textarea id="cruxProfile" rows="4" maxlength="1000"></textarea>
   <button class="btn secondary" id="cruxProfileSave">Save profile</button><p id="cruxProfileStatus" role="status"></p>
-</details>
-<button class="btn secondary" style="margin-top:14px" id="coachClear">Clear conversation</button>
+<button class="btn secondary" style="margin-top:14px" id="coachClear">Clear chat</button></details>
 </section>
 <section class="view" id="view-explore"><div class="exp-heading"><span>OUTDOOR ATLAS</span><h2>Explore climbing areas</h2></div><div class="card"><p>Browse established climbing directories with a qualified guide or experienced adult. Check access rules and local conditions.</p><p><a href="https://www.mountainproject.com/" target="_blank" rel="noopener">Mountain Project ↗</a></p><p><a href="https://www.thecrag.com/" target="_blank" rel="noopener">theCrag ↗</a></p></div><button class="btn secondary" onclick="goTo('dashboard')">Back to basecamp</button></section><section class="view" id="view-boards"><div class="exp-heading"><span>BOARD STUDIO</span><h2>Board resources</h2></div><div class="card"><p>Design and save photo-based problems in Route Lab. Native board imports are not yet supported.</p><button class="btn" onclick="goTo('spraywall')">Open Route Lab</button><p><a href="https://www.moonboard.com/" target="_blank" rel="noopener">MoonBoard ↗</a></p><p><a href="https://www.kilterboard.com/" target="_blank" rel="noopener">Kilter Board ↗</a></p></div><button class="btn secondary" onclick="goTo('dashboard')">Back to basecamp</button></section></main>
 
-  <nav class="tabs">
-    <div class="row">
-      <button class="tab-btn active" data-view="dashboard" onclick="goTo('dashboard')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
-        Home
-      </button>
-      <button class="tab-btn" data-view="warmup" onclick="goTo('warmup')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-        Train
-      </button>
-      
-      
-      
-      <button class="tab-btn" data-view="caddy" onclick="goTo('caddy')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19L9 5l6 9 5-5"/><circle cx="9" cy="5" r="2"/><circle cx="15" cy="14" r="2"/></svg>Caddy</button><button class="tab-btn" data-view="explore" onclick="goTo('explore')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4z"/></svg>Explore</button><button class="tab-btn" data-view="coach" onclick="goTo('coach')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h11a2 2 0 012 2v13l-3-2-3 2-3-2-3 2V6a2 2 0 012-2z"/><path d="M9 9h6M9 13h6"/></svg>
-        Coach
-      </button>
-    </div>
-  </nav>
+  <nav class="tabs" aria-label="Main navigation"><div class="row">
+  <button class="tab-btn active" data-view="dashboard" aria-current="page" onclick="goTo('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>Home</button>
+  <button class="tab-btn" data-view="gym" onclick="goTo('gym')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2 20 8-15 5 9 3-4 4 10zM7 11l3 1 2-3"/></svg>Climb</button>
+  <button class="tab-btn" data-view="coach" onclick="goTo('coach')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 15a3 3 0 0 1-3 3H9l-5 3V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2zM8 9h8M8 13h5"/></svg>Coach</button>
+  </div></nav>
 </div>
 
 <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
@@ -973,7 +969,13 @@ function autoResetDaily(){
 function goTo(view){if(draftReady)flushDraft();
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById('view-'+view).classList.add('active');
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  const tab = ['coach','gym'].includes(view) ? view : 'dashboard';
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === tab);
+    if (b.dataset.view === tab) b.setAttribute('aria-current','page');
+    else b.removeAttribute('aria-current');
+  });
+  if (view === 'gym') renderGym();
   window.scrollTo(0,0);
   if(view === 'dashboard') renderDashboard();
   if(view === 'progress') renderProgress();
@@ -1614,7 +1616,7 @@ applyInjuryFlagUI();
 
 if('serviceWorker' in navigator){
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=crux71', {updateViaCache:'none'}).catch(()=>{ /* offline caching unavailable, app still works */ });
+    navigator.serviceWorker.register('sw.js?v=crux72', {updateViaCache:'none'}).catch(()=>{ /* offline caching unavailable, app still works */ });
   });
 }
 function openAlpineTimer(){document.getElementById('alpineTimerModal').hidden=false;document.getElementById('alpineTimerToggle').textContent='Pause'}

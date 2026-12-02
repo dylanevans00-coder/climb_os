@@ -1,4 +1,4 @@
-const CACHE='climbos-expedition-v71-gemini';
+const CACHE='climbos-expedition-v72-simple';
 const ASSETS=['./','./index.html','./motion.js','./crux-coach.js','./local-coach.js','./report.js','./intelligence.js','./manifest.json'];
 const OPTIONAL_ASSETS=['./icon-180.png','./icon-192.png','./icon-512.png','./favicon-32.png','./matterhorn.png','./icon-180.png?v=41'];
 self.addEventListener('install',event=>{

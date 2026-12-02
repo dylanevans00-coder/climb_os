@@ -3,7 +3,8 @@ import {loadLocal, localAnswer} from './local-coach.js';
 
 const $ = id => document.getElementById(id);
 const ENDPOINT = 'https://climb-os.dylan-evans00.workers.dev/v1/coach';
-const TOKEN = 'climbos-coach-access';
+const LEGACY_TOKEN = 'climbos-coach-access';
+const DEVICE = 'crux_coach_device_v1';
 const HISTORY = 'climbos_coach_history_v1';
 const PROFILE = 'crux_coach_profile';
 const DEFAULT_PROFILE = 'Consistent V6, close to V7. Goal: a V8 and a few V7s by the end of 2026. Usually four sessions per week. Comfortable on powerful overhangs. Fingers are a limiter. Previously dislocated left ring finger with reported persistent swelling.';
@@ -11,7 +12,8 @@ const REVIEW = 'Review this attempt. What timestamp should I replay, what can I 
 const savedHistory = load(HISTORY, []);
 let history = (Array.isArray(savedHistory) ? savedHistory : []).filter(m => ['user','assistant'].includes(m?.role) && typeof m.content === 'string').slice(-30);
 let report = null, active = null, attachmentVersion = 0, connecting = false;
-let token = sessionStorage.getItem(TOKEN) || '';
+let token = localStorage.getItem(DEVICE) || '';
+let waiting = null;
 let currentUtterance = null;
 const speech = window.speechSynthesis;
 const canSpeak = !!(speech && window.SpeechSynthesisUtterance);
@@ -29,13 +31,16 @@ function controls() {
   $('cruxDetach').disabled = !report;
   $('cruxSpeak').disabled = !canSpeak || !latestReply();
   $('cruxStop').disabled = !currentUtterance;
+  $('cruxStop').hidden = !currentUtterance;
+  $('cruxSpeak').hidden = !latestReply() || !canSpeak;
+  $('motionCoachJump').hidden = !report;
 }
 
 function render(pending) {
   const log = $('coachMessages');
   const messages = pending ? [...history, {role:'user',content:pending}] : history;
   log.replaceChildren();
-  for (const m of messages.length ? messages : [{role:'assistant',content:'What felt difficult on your last climb? Describe the move or analyze a clip in Motion Lab.'}]) {
+  for (const m of messages.length ? messages : [{role:'assistant',content:'What felt difficult on your last climb? Describe the move or tap Review a clip.'}]) {
     const bubble = document.createElement('div');
     bubble.className = 'coach-bubble ' + m.role;
     bubble.textContent = m.content;
@@ -62,15 +67,15 @@ function speak(text) {
   if (voice) u.voice = voice;
   u.lang = voice?.lang || 'en-US';
   u.rate = .96;
-  $('cruxVoiceStatus').textContent = 'Starting voice… If playback stays silent, tap Read last reply.';
+  $('cruxVoiceStatus').textContent = 'Starting voice… If playback stays silent, tap Listen.';
   u.onstart = () => { if (currentUtterance === u) $('cruxVoiceStatus').textContent = 'Reading reply aloud…'; };
   function finish(message) {
     if (currentUtterance !== u) return;
     currentUtterance = null; $('cruxVoiceStatus').textContent = message; controls();
   }
   u.onend = () => finish('');
-  u.onerror = () => finish('Playback stopped. Tap Read last reply to play it again.');
-  try { speech.speak(u); } catch { finish('Tap Read last reply to start playback.'); }
+  u.onerror = () => finish('Playback stopped. Tap Listen to play it again.');
+  try { speech.speak(u); } catch { finish('Tap Listen to start playback.'); }
   controls();
 }
 
@@ -83,18 +88,22 @@ function cancelPending() {
   render();
 }
 
-async function workerRequest(method, access, signal, payload) {
+async function workerRequest(method, access, signal, payload, url=ENDPOINT) {
   const headers = {Authorization:'Bearer ' + access};
   if (payload) headers['Content-Type'] = 'application/json';
   let res;
   try {
-    res = await fetch(ENDPOINT, {method, headers, body:payload && JSON.stringify(payload), signal, cache:'no-store', redirect:'error', credentials:'omit'});
+    res = await fetch(url, {method, headers, body:payload && JSON.stringify(payload), signal, cache:'no-store', redirect:'error', credentials:'omit'});
   } catch (e) {
     if (signal.aborted) throw e;
     throw Error('Cannot reach your Worker. Check your connection and open CRUX on your GitHub Pages site.');
   }
   const data = await res.json().catch(() => null);
-  if (!res.ok) throw Error(typeof data?.error === 'string' ? data.error : 'Worker returned HTTP ' + res.status + '.');
+  if (!res.ok) {
+    const error = new Error(typeof data?.error === 'string' ? data.error : 'Connection failed. Try again.');
+    error.status = res.status;
+    throw error;
+  }
   return data;
 }
 
@@ -110,8 +119,10 @@ function recentHistory() {
 async function send(question, manual=false) {
   if (!question || active) return;
   if (cloud() && !token) {
-    $('coachSettings').open = true;
-    status('Connect your Worker in Coach settings, then send your question or tap Review latest attempt.');
+    waiting = {question,manual,attachmentVersion};
+    $('cruxPair').hidden = false;
+    status('Choose your phone pass above. Your question will send when connected.');
+    $('cruxPair').scrollIntoView({block:'center'});
     return;
   }
   const job = {controller:new AbortController(), question, manual};
@@ -137,6 +148,10 @@ async function send(question, manual=false) {
   } catch (e) {
     if (active !== job) return;
     if (manual && !$('coachInput').value) $('coachInput').value = question;
+    if (cloud() && e.status === 401) {
+      token = ''; localStorage.removeItem(DEVICE);
+      waiting = {question,manual,attachmentVersion}; modeUI();
+    }
     status(job.controller.signal.aborted ? 'Request timed out. Try again.' : e.message);
   } finally {
     clearTimeout(timer);
@@ -145,7 +160,7 @@ async function send(question, manual=false) {
 }
 
 function attach(next) {
-  cancelPending();
+  waiting = null; cancelPending();
   attachmentVersion++;
   report = next;
   $('cruxAttachment').textContent = !next ? 'No motion report attached.' :
@@ -179,36 +194,66 @@ $('cruxImport').onchange = async e => {
 $('cruxDetach').onclick = () => { attach(null); status('Report detached.'); $('cruxImportStatus').textContent=''; };
 $('cruxReview').onclick = () => { if (report) send(REVIEW); };
 $('coachSend').onclick = () => send($('coachInput').value.trim(), true);
-$('motionCoachJump').onclick = () => $('coachMessages').scrollIntoView({block:'center'});
+$('motionCoachJump').onclick = () => {
+  $('motionLab').open = false;
+  $('coachMessages').scrollIntoView({block:'center'});
+};
 $('coachClear').onclick = () => {
   if (!confirm('Clear your saved coaching conversation?')) return;
-  cancelPending(); stopVoice(); history = []; save(HISTORY,history); render(); status('Conversation cleared.');
+  waiting=null; cancelPending(); stopVoice(); history = []; save(HISTORY,history); render(); status('Conversation cleared.');
 };
 
 function modeUI() {
   $('cruxCloud').hidden = !cloud();
   $('cruxLocal').hidden = cloud();
-  $('cruxConnection').textContent = token ? 'Worker token saved for this browser session.' : 'Connect with your Worker access token. Your Gemini key belongs in Cloudflare.';
+  $('cruxPair').hidden = !cloud() || Boolean(token);
+  $('cruxForget').hidden = !token;
 }
 $('cruxMode').value = load('crux_coach_mode','gemini') === 'local' ? 'local' : 'gemini';
-$('cruxMode').onchange = () => { cancelPending(); stopVoice(); save('crux_coach_mode',$('cruxMode').value); modeUI(); status(''); };
-$('cruxConnect').onclick = async () => {
+$('cruxMode').onchange = () => { waiting=null; cancelPending(); stopVoice(); save('crux_coach_mode',$('cruxMode').value); modeUI(); status(''); };
+
+async function connect(candidate) {
   if (connecting) return;
-  const candidate = $('coachAccess').value.trim() || token;
-  if (!candidate || candidate.startsWith('AIza')) { $('cruxConnection').textContent = 'Enter COACH_ACCESS_TOKEN from your Worker. Keep your Google key in Cloudflare.'; return; }
-  connecting = true; $('cruxConnect').disabled = true; $('cruxForget').disabled = true;
-  const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 12000);
+  connecting = true;
+  $('phonePass').disabled = true;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
   try {
-    $('cruxConnection').textContent = 'Checking Worker…';
-    const data = await workerRequest('GET',candidate,controller.signal);
-    if (data?.service !== 'crux-gemini' || !data.configured) throw Error('This Worker is running the older backend. Deploy the worker.js in this update.');
-    sessionStorage.setItem(TOKEN,candidate); token=candidate; $('coachAccess').value='';
-    $('cruxConnection').textContent = 'Worker connected. Gemini key configured.';
-    status(report ? 'Worker connected. Tap Review latest attempt.' : 'Worker connected. Ask a question or analyze a clip.');
-  } catch(e) { $('cruxConnection').textContent = controller.signal.aborted ? 'Connection check timed out.' : e.message; }
-  finally { clearTimeout(timer); connecting=false; $('cruxConnect').disabled=false; $('cruxForget').disabled=false; }
+    $('cruxConnection').textContent = 'Connecting…';
+    const data = await workerRequest('POST',candidate,controller.signal,undefined,new URL('/v1/device',ENDPOINT).href);
+    if (typeof data?.device !== 'string' || !data.device.startsWith('d1.')) throw Error('Deploy the CRUX 7.2 backend, then choose the pass again.');
+    localStorage.setItem(DEVICE,data.device);
+    token = data.device;
+    sessionStorage.removeItem(LEGACY_TOKEN);
+    modeUI(); status('Connected. Your coach is ready.');
+    const queued = waiting;
+    waiting = null;
+    if (cloud() && queued && queued.attachmentVersion === attachmentVersion &&
+        (!queued.manual || $('coachInput').value.trim() === queued.question)) {
+      await send(queued.question,queued.manual);
+    }
+  } catch (e) {
+    $('cruxConnection').textContent = controller.signal.aborted ? 'Connection timed out. Choose the pass again.' :
+      e.status === 404 ? 'The old Worker is still live. Deploy the backend from this update and try again.' : e.message;
+  } finally { clearTimeout(timer); connecting=false; $('phonePass').disabled=false; }
+}
+
+$('phonePass').onchange = async event => {
+  const input = event.currentTarget, file = input.files[0];
+  if (!file) return;
+  input.value = '';
+  try {
+    if (file.size > 256) throw Error();
+    const pass = (await file.text()).trim();
+    if (!/^crux-phone-[A-Za-z0-9_-]{43}$/.test(pass)) throw Error();
+    await connect(pass);
+  } catch { $('cruxConnection').textContent = 'Choose the private CRUX-Phone-Pass.txt file.'; }
 };
-$('cruxForget').onclick = () => { cancelPending(); sessionStorage.removeItem(TOKEN); token=''; $('coachAccess').value=''; modeUI(); status('Worker token removed.'); };
+$('cruxForget').onclick = () => {
+  waiting=null; cancelPending(); stopVoice();
+  token=''; localStorage.removeItem(DEVICE); sessionStorage.removeItem(LEGACY_TOKEN);
+  $('cruxConnection').textContent=''; modeUI(); status('This phone is disconnected.');
+};
 $('cruxProfile').value = load(PROFILE, DEFAULT_PROFILE);
 $('cruxProfileSave').onclick = () => { save(PROFILE,$('cruxProfile').value.trim()); $('cruxProfileStatus').textContent='Profile saved on this device.'; };
 $('cruxLoad').onclick = async () => {
@@ -230,5 +275,8 @@ $('cruxSpeak').onclick = () => speak(latestReply()?.content);
 $('cruxStop').onclick = stopVoice;
 window.addEventListener('pagehide', () => { if (currentUtterance) stopVoice(); });
 if (!canSpeak) $('cruxVoiceStatus').textContent = 'Speech playback is unavailable in this browser.';
-$('coachSettings').open = cloud() && !token;
+$('coachSettings').open = false;
 attach(null); modeUI(); render();
+
+const previousAccess = sessionStorage.getItem(LEGACY_TOKEN);
+if (cloud() && !token && previousAccess) connect(previousAccess);
