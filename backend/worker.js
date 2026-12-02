@@ -20,6 +20,42 @@ async function readPayload(request) {
   return JSON.parse(text + decoder.decode());
 }
 
+// Only the verifier is included in the repository. The private phone pass stays with the owner.
+const PHONE_PASS_HASH = 'dc86f203189533e13816f875eefd0241f9b3e2bdde040fb0a725dd17a8f8ec1b';
+const encoder = new TextEncoder();
+const DEVICE_LIFETIME = 365 * 24 * 60 * 60;
+
+async function verifyPass(value, env) {
+  if (!/^crux-phone-[A-Za-z0-9_-]{43}$/.test(value)) return false;
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', encoder.encode(value)));
+  const hex = Array.from(digest, b => b.toString(16).padStart(2, '0')).join('');
+  return hex === (env.CRUX_PASS_HASH ?? PHONE_PASS_HASH);
+}
+
+async function signingKey(env) {
+  return crypto.subtle.importKey('raw', encoder.encode(env.COACH_ACCESS_TOKEN || env.GEMINI_API_KEY),
+    {name:'HMAC',hash:'SHA-256'}, false, ['sign','verify']);
+}
+
+function signedData(device, env) {
+  return encoder.encode('crux/coach/device/v1|' + (env.CRUX_PASS_HASH ?? PHONE_PASS_HASH) + '|' + device);
+}
+
+async function issueDevice(env) {
+  const until = Math.floor(Date.now()/1000) + DEVICE_LIFETIME;
+  const device = 'd1.' + until + '.' + crypto.randomUUID();
+  const signature = await crypto.subtle.sign('HMAC', await signingKey(env), signedData(device, env));
+  const mac = Array.from(new Uint8Array(signature), b => b.toString(16).padStart(2,'0')).join('');
+  return device + '.' + mac;
+}
+
+async function validDevice(value, env) {
+  const match = /^(d1\.(\d{10})\.[a-f0-9-]{36})\.([a-f0-9]{64})$/.exec(value);
+  if (!match || Number(match[2]) <= Date.now()/1000) return false;
+  const signature = Uint8Array.from(match[3].match(/../g), b => parseInt(b,16));
+  return crypto.subtle.verify('HMAC', await signingKey(env), signature, signedData(match[1], env));
+}
+
 export default {
   async fetch(request, env) {
     const headers = {'Content-Type':'application/json', 'Cache-Control':'no-store', 'Vary':'Origin'};
@@ -29,13 +65,21 @@ export default {
     Object.assign(headers, {'Access-Control-Allow-Origin':ORIGIN, 'Access-Control-Allow-Headers':'Authorization, Content-Type','Access-Control-Allow-Methods':'GET, POST, OPTIONS'});
     if (request.method === 'OPTIONS') return new Response(null, {status:204, headers});
     const path = new URL(request.url).pathname.replace(/\/$/, '');
-    if (path && path !== '/v1/coach') return json({error:'Unknown route.'}, 404);
+    if (path && !['/v1/coach','/v1/device'].includes(path)) return json({error:'Unknown route.'}, 404);
     if (request.method === 'GET' && !path) return json({ok:true, service:'climb-os', providerConnected:!!env.GEMINI_API_KEY});
     if (!['GET','POST'].includes(request.method)) return json({error:'Method not allowed.'}, 405);
-    if (!env.COACH_ACCESS_TOKEN) return json({error:'Set COACH_ACCESS_TOKEN in the Worker secrets.'}, 503);
-    if (request.headers.get('Authorization') !== 'Bearer ' + env.COACH_ACCESS_TOKEN)
-      return json({error:'The Worker access token did not match. Enter it again in Coach settings.'}, 401);
-    if (!env.GEMINI_API_KEY) return json({error:'Add GEMINI_API_KEY to your Worker secrets.'}, 503);
+    const auth = request.headers.get('Authorization') || '';
+    const value = auth.startsWith('Bearer ') ? auth.slice(7) : '';
+    const legacy = Boolean(env.COACH_ACCESS_TOKEN) && value === env.COACH_ACCESS_TOKEN;
+    if (path === '/v1/device') {
+      if (request.method !== 'POST') return json({error:'Use POST to connect a device.'},405);
+      if (!legacy && !(await verifyPass(value,env))) return json({error:'Choose your CRUX phone pass to connect.'},401);
+      if (!env.GEMINI_API_KEY) return json({error:'Your Worker needs its Gemini API key before you can connect.'},503);
+      return json({device:await issueDevice(env)});
+    }
+    if (!legacy && (!env.GEMINI_API_KEY || !(await validDevice(value,env))))
+      return json({error:'Reconnect this device with your private CRUX phone pass.'},401);
+    if (!env.GEMINI_API_KEY) return json({error:'Add GEMINI_API_KEY to your Worker secrets.'},503);
     if (request.method === 'GET') return json({service:'crux-gemini', configured:true});
     if (!request.headers.get('Content-Type')?.includes('application/json')) return json({error:'Send JSON.'}, 415);
     let body;
